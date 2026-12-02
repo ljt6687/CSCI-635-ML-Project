@@ -1,0 +1,106 @@
+{
+  "version": 3,
+  "name": "squirrel-v2-audited-multiclass",
+  "qa_status": "passed",
+  "source_fingerprint": "04d113c24425dfe1b6e822502ec731ea0311e892225dd4b1ec82a646be092f59",
+  "source_image_fingerprint": "ccadbce578d651f86c6d6ed3610c5b853c13ac8b3764c8d860df50fe9ab3ef49",
+  "audit_decisions_sha256": "412a59651e673c34d603814fa032ddd58e77d9b42f30481b9b2378fa1abd028c",
+  "num_classes": 11,
+  "categories": [
+    "Callosciurus erythraeus",
+    "Sciurus aureogaster",
+    "Sciurus carolinensis",
+    "Sciurus granatensis",
+    "Sciurus griseus",
+    "Sciurus lis",
+    "Sciurus niger",
+    "Sciurus vulgaris",
+    "Tamiasciurus douglasii",
+    "Tamiasciurus hudsonicus",
+    "generic_squirrel"
+  ],
+  "split_counts": {
+    "train": 5988,
+    "valid": 1282,
+    "test": 1284
+  },
+  "annotation_counts": {
+    "train": 6379,
+    "valid": 1350,
+    "test": 1380
+  },
+  "annotation_hashes": {
+    "train": "933aeccb8b9d7f2617c682fc364fdc1d23bb39cab4148ca821de9445599c0627",
+    "valid": "faba229768795d770c922f85fb18ec1ab107361079d8f2a095f0591a822eca2a",
+    "test": "d9926aaaa3b39fa452da5de4a0585bf221ef4dc6780088b805bb99d1f43dde85"
+  },
+  "species_distribution": {
+    "Callosciurus erythraeus": {
+      "train": 501,
+      "valid": 107,
+      "test": 108
+    },
+    "Sciurus aureogaster": {
+      "train": 534,
+      "valid": 115,
+      "test": 114
+    },
+    "Sciurus carolinensis": {
+      "train": 666,
+      "valid": 143,
+      "test": 144
+    },
+    "Sciurus granatensis": {
+      "train": 547,
+      "valid": 117,
+      "test": 117
+    },
+    "Sciurus griseus": {
+      "train": 581,
+      "valid": 124,
+      "test": 124
+    },
+    "Sciurus lis": {
+      "train": 409,
+      "valid": 87,
+      "test": 87
+    },
+    "Sciurus niger": {
+      "train": 551,
+      "valid": 118,
+      "test": 118
+    },
+    "Sciurus vulgaris": {
+      "train": 529,
+      "valid": 113,
+      "test": 114
+    },
+    "Tamiasciurus douglasii": {
+      "train": 574,
+      "valid": 123,
+      "test": 123
+    },
+    "Tamiasciurus hudsonicus": {
+      "train": 566,
+      "valid": 122,
+      "test": 122
+    },
+    "generic_squirrel": {
+      "train": 530,
+      "valid": 113,
+      "test": 113
+    }
+  },
+  "risk_grouping": {
+    "perceptual_hash_max_distance": 4,
+    "includes_observation_groups": true,
+    "includes_reviewed_related_scenes": true
+  },
+  "preprocessing": {
+    "long_side": 1152,
+    "rgb": true,
+    "jpeg_quality": 92,
+    "exif_oriented": true,
+    "upscaled": false
+  }
+}

@@ -1,0 +1,12 @@
+class_name,train,valid,test,total
+Callosciurus erythraeus,533,111,121,765
+Sciurus aureogaster,570,122,123,815
+Sciurus carolinensis,692,151,157,1000
+Sciurus granatensis,566,123,124,813
+Sciurus griseus,655,133,132,920
+Sciurus lis,449,96,94,639
+Sciurus niger,606,124,126,856
+Sciurus vulgaris,564,120,126,810
+Tamiasciurus douglasii,591,127,131,849
+Tamiasciurus hudsonicus,589,123,124,836
+generic_squirrel,564,120,122,806

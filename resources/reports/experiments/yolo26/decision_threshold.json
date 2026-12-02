@@ -1,0 +1,7 @@
+{
+  "threshold": 0.62,
+  "selection": "maximum validation F1 at IoU 0.50; ties choose highest",
+  "checkpoint_sha256": "ea72f3f84f810db85d652d7b9a8942b0174c9caa0b9d4593b16cb81503f58f42",
+  "dataset_fingerprint": "96af70a0474fdebe578301d8703c0da2bc0e9b718ebab86a580c7ec883bc5b0b",
+  "inference_head": "accuracy"
+}

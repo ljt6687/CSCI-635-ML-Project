@@ -1,0 +1,13 @@
+,Callosciurus erythraeus,Sciurus aureogaster,Sciurus carolinensis,Sciurus granatensis,Sciurus griseus,Sciurus lis,Sciurus niger,Sciurus vulgaris,Tamiasciurus douglasii,Tamiasciurus hudsonicus,generic_squirrel,background
+Callosciurus erythraeus,61,4,3,2,0,0,3,2,0,0,0,46
+Sciurus aureogaster,1,73,4,0,3,0,1,2,0,0,0,39
+Sciurus carolinensis,1,4,93,0,2,0,3,3,0,2,1,48
+Sciurus granatensis,1,0,0,88,0,0,1,2,1,1,0,30
+Sciurus griseus,0,1,9,0,92,0,1,0,3,1,1,24
+Sciurus lis,0,0,1,0,0,67,1,0,0,0,0,25
+Sciurus niger,0,0,5,0,3,0,79,0,1,0,1,37
+Sciurus vulgaris,1,1,2,4,1,0,0,78,0,1,1,37
+Tamiasciurus douglasii,0,0,2,3,1,0,0,2,100,2,0,21
+Tamiasciurus hudsonicus,0,0,6,0,0,0,4,3,1,83,0,27
+generic_squirrel,0,1,2,1,1,0,2,1,0,0,54,60
+background,7,9,6,7,8,10,16,10,6,5,10,0

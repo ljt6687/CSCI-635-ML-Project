@@ -218,7 +218,10 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local squirrel dataset, experiments, and model weights
-data/
+/data/*
+!/data/README.md
+!/data/dataset_manifest.json
+!/data/artifacts.json
 output/
 output_yolo26/
 output_yolov5/
@@ -227,4 +230,15 @@ output_model_comparison/
 !.env.example
 rf-detr-medium.pth
 research
-yolov5
+
+# Local presentation builds and validation previews
+.presentation-build/
+
+# Downloaded model binaries and vendored backend at the repository root
+# Keep resources/reports/experiments/yolov5/ available for tracked evidence.
+/yolov5/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx

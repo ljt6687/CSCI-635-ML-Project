@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "checks": [
+    "required_layout_and_package_configuration",
+    "local_documentation_links:117",
+    "notebooks:6;compiled_cells:58;colab_magic_cells_not_compiled:5",
+    "archived_report_hashes:110;four_head_saved_metric_parity;dataset_identity",
+    "presentation:19_slides;xml_integrity;roboto_theme",
+    "tracked_file_sizes_and_external_binary_exclusions"
+  ],
+  "inference_performed": false,
+  "training_performed": false,
+  "remote_urls_checked": false
+}

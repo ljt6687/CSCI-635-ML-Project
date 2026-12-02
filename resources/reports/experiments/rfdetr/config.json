@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "project": "squirrel-multiclass-v2",
+  "version": 2,
+  "num_classes": 11,
+  "epochs": 50,
+  "resolution": 576,
+  "lr": 0.0001,
+  "eval_batch_size": 2,
+  "batch_candidates": [
+    [
+      8,
+      2
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "clearml_project": "CSCI-635-Squirrel-Multiclass-v2",
+  "prediction_floor": 0.0001,
+  "iou": 0.5,
+  "max_detections": 100,
+  "leakage_max_distance": 4
+}

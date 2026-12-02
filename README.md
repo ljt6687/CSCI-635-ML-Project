@@ -1,234 +1,96 @@
-# Squirrel detection · RF-DETR Medium
+# Squirrel detection and species classification
 
-The complete workflow is in [squirrel_detection_rfdetr_medium.ipynb](squirrel_detection_rfdetr_medium.ipynb): Roboflow v6 download, dataset audit and EDA, ClearML tracking, memory probe, training, validation/test reports, and verified best-weight export.
+Final project for **CISC 635: Introduction to Machine Learning**, Rochester Institute of Technology.
 
-## Multiclass v2 dataset audit and training
+## Abstract
 
-The 11-class v2 workflow uses ten named species plus `generic_squirrel`. Its
-source dataset is `data/squirrel-v2-clean`; that directory is never changed by
-the audit or exporter. Complete the audit and review its evidence before
-creating the versioned training export:
+We compare RF-DETR Medium, YOLO26 Medium, and original YOLOv5 Medium on a reviewed dataset of 8,554 images and 9,109 bounding boxes covering ten squirrel species and a generic squirrel category. The models share an audited train/validation/test partition and a common final evaluator. RF-DETR achieved the highest held-out COCO mAP50–95, 66.11%, followed by YOLO26 at 53.13% and YOLOv5 at 50.39%. This is a one-seed comparison of model-specific training configurations. Missed detections remain a substantial limitation, and individual re-identification is future work.
 
-```bash
-# Review the completed audit and its evidence first.
-cat output/v2_annotation/audit_v2/report.md
-uv run python scripts/export_squirrel_v2_audited_coco.py
-uv run jupyter lab squirrel_detection_rfdetr_medium_v2.ipynb
-```
+## Team
 
-The exporter stops unless the reviewed `decisions.json` has passing QA and no
-unresolved cases. To start a fresh audit, use a new output directory, such as
-`uv run python scripts/audit_squirrel_v2_purity.py --embeddings --output
-output/v2_annotation/audit_v2_refresh`. A full audit refuses to overwrite an
-existing decision file. Continuation flags such as `--embeddings-only` update
-specific analyses while preserving reviewed decisions. Point the exporter at
-the reviewed new decision file with `--decisions` and use a new `--destination`
-for another immutable export.
+| Developer | RIT username |
+| --- | --- |
+| Sunil Shrestha | ss3813 |
+| Md Abu Bakar Siddique | ms7607 |
+| Lorenzo Tantalo | ljt6687 |
 
-The exporter requires `decisions.json` to match the source annotation
-fingerprint, contain no unresolved cases, and record a passing quality audit.
-It excludes unusable images and evidence-backed bad annotations, removes exact duplicate images, keeps observation
-and pHash Hamming-distance-4 perceptual-risk groups within one split, and writes resized,
-orientation-corrected RGB images and COCO labels to
-`data/squirrel-v2-audited-coco/`. Review findings remain under
-`output/v2_annotation/audit_v2/`; the export records every removal and move in
-`decisions_applied.json` and its counts in `export_summary.json`.
+## For the examiner
 
-The v2 notebook requires that audited export and checks its manifest and
-annotations before training. Its train loader uses moderate class-aware
-sampling; validation and test retain their natural distributions. The notebook
-does not build the dataset implicitly. Running the notebook's training cell
-starts the full 50-epoch experiment, so run its audit and memory-probe cells
-first when validating a new export.
+Start with the [examiner guide](resources/docs/examiner_guide.md). The results and presentation can be reviewed without downloading the dataset or running training.
 
-## Setup
+| What to inspect | Where to find it |
+| --- | --- |
+| Final presentation | [19-slide RIT-themed deck](resources/presentation/squirrel_final_presentation_rit.pptx) |
+| Final experimental report | [Held-out comparison](resources/reports/final_held_out_test_report.md) |
+| Original metrics, curves and training histories | [Experiment evidence index](resources/reports/experiments/README.md) |
+| Full-precision comparison data | [Verification snapshot](resources/reports/final_held_out_test_metrics.json) |
+| Implementations and notebooks | [Code guide](code/README.md) |
+| Dataset access and identity | [Data guide](data/README.md) |
+| Environment and reproduction commands | [Reproduction guide](resources/docs/reproducibility.md) |
+| Instructor's requirements | [Project guideline](resources/guidelines/project_guidelines.pdf) and [presentation rubric](resources/guidelines/presentation_guidelines.png) |
 
-```bash
-uv sync --locked
-uv run jupyter lab squirrel_detection_rfdetr_medium.ipynb
-```
-
-Use the project `.venv` kernel. Python 3.13 and an NVIDIA CUDA GPU are required. The checked-in lockfile pins the tested environment. Fill the following variables privately in `.env` (never put values in the notebook):
-
-- `ROBOFLOW_KEY` (or `ROBOFLOW_API_KEY`)
-- `CLEARML_API_ACCESS_KEY`
-- `CLEARML_API_SECRET_KEY`
-- Optional: `CLEARML_API_HOST`, `CLEARML_WEB_HOST`, `CLEARML_FILES_HOST` (hosted ClearML defaults)
-
-Run cells in order. The first execution downloads the specified COCO dataset. The audit stops training on confirmed cross-split duplicates or unresolved perceptual matches; inspect the generated review gallery and record false-positive reasons in the configuration cell. Confirmed overlap cannot be waived. Dataset source images and splits are never silently modified.
-
-## Experiment
-
-- One `SQUIRREL` class, bounding boxes and confidence scores; no species/individual identification.
-- RF-DETR Medium, 576 pixels, mixed precision, gradient checkpointing, seed 42.
-- Up to 50 epochs; batch × accumulation probes: `8×2`, `4×4`, `4×2`.
-- Best checkpoint selected by validation mAP@0.50:0.95; confidence threshold selected by validation F1, then frozen for test.
-- Detection AP/AR, confusion matrix, precision/recall/F1 and PR curves; image-presence ROC/AUC only when both positive and negative images exist.
-
-Generated files are ignored by Git:
-
-- `data/squirrel-v6-coco/`: original export and completion manifest.
-- `output/runs/<run>/`: config, logs, resumable `last.ckpt`, best weights and reports.
-- `output/runs/<run>/reports/report.html`: EDA/final overview; `valid/` and `test/` contain separate evaluation reports.
-- `output/model_weights/best_squirrel_rfdetr_medium.pth`: verified best export, accompanied by metadata and model card.
-
-For recovery, set `RESUME_RUN` in the first notebook cell to the original run folder. Keep its configuration and batch selection unchanged; the full `last.ckpt` restores training state within the 50-epoch ceiling. A `.pth` best checkpoint is intended for inference, not full-state recovery.
-
-The notebook disables automatic ClearML source/environment/console capture and sends only explicit artifacts and sanitized metrics/logs. It retains local logs and pending upload events if tracking fails. Do not commit `.env`, raw outputs, credentials, or signed export URLs.
-
-Dataset: [Root and Nut, Squirrel-Re-ID-Training-V1 v6](https://universe.roboflow.com/root-and-nut/squirrel-re-id-training-v1-fzpbr/dataset/6), CC BY 4.0. Results must include the split/leakage limitations; this workflow does not promise a predetermined accuracy.
-
-## YOLO multiclass baselines and comparison
-
-Use the same immutable audited v2 COCO export with the two medium detection
-models. These are bounding-box detectors with eleven species classes, rather
-than image-only classifiers:
-
-- [YOLO26 Medium](squirrel_detection_yolo26_medium_v2.ipynb): pretrained
-  `yolo26m.pt`, with separate accuracy-oriented and NMS-free head reports.
-- [Original YOLOv5 Medium](squirrel_detection_yolov5_medium_v2.ipynb): pretrained
-  anchor-based `yolov5m.pt` using a pinned original repository revision, rather
-  than the newer YOLOv5u architecture.
-- [Three-model comparison](squirrel_detection_model_comparison_v2.ipynb): run
-  after completing training and evaluation in both YOLO notebooks.
-
-```bash
-uv sync --locked --all-extras
-uv run --all-extras jupyter lab squirrel_detection_yolo26_medium_v2.ipynb
-```
-
-Select the project `.venv` kernel. Run preparation and GPU-probe cells first;
-**the training cell starts up to 200 epochs with early-stopping patience 30**.
-Both baselines use 640 pixels, seed 42, AMP, standard YOLO sampling, and their
-native optimizer/augmentation recipes. YOLO26's native checkpoint criterion
-is validation mAP50–95; original YOLOv5 uses `0.1 * AP50 + 0.9 * mAP50–95`.
-A small batch probe selects 16, 8, or 4 without carrying its weights into the
-full run. Resolved native settings and optimizer choices are saved.
-
-The shared exporter converts COCO category IDs `1..11` to YOLO labels `0..10`
-without changing images, classes, annotations, or split membership. It copies
-image bytes into `data/squirrel-v2-audited-yolo/<fingerprint>/`, validates boxes,
-and records image/label hashes. Reuse verifies those hashes and the current
-source images. Invalid boxes, stale annotations, or exact cross-split duplicate
-images stop preparation. The source COCO dataset is never modified.
-
-Each model owns its timestamped artifacts:
-
-- `output_yolo26/runs/<run>/` and `output_yolov5/runs/<run>/`: configuration,
-  audit manifest, environment, sanitized logs, GPU-probe profiler traces,
-  native training outputs, and epoch/resource history.
-- `native/weights/`: native best/latest, periodic checkpoints, and the
-  unstripped `last_resumable.pt`. Set `RESUME_RUN` to this run folder to recover
-  an interrupted experiment; configuration and dataset identity must match.
-- `reports/valid/` and `reports/test/`: common COCO AP/AR, per-class
-  precision/recall/F1 and AP, PR/confidence curves, background-aware raw and
-  normalized confusion matrices, and annotated examples/error galleries.
-- `reports/end2end/`: YOLO26's secondary head reports, using an independently
-  loaded copy of the same checkpoint and its own validation-selected threshold.
-- `benchmarks/<head>/`: local CPU/GPU batch-one FP32 latency, individual image
-  timings, hardware, and timing protocol. Image decoding is excluded;
-  preprocessing, inference, and postprocessing are included.
-- `weights/`: verified native best weights, model card, class mapping, hashes,
-  and frozen confidence thresholds. `reports.zip` packages the evaluation
-  reports. Native plots and TensorBoard events also remain in the run folder.
-
-Threshold selection uses validation micro F1 at matching IoU 0.50, ties choose
-highest confidence, and the threshold/checkpoint are frozen for held-out test.
-Final comparisons use pycocotools with maxDets 100 and prediction floor 0.0001.
-Native training curves can use different AP implementations and loss scales;
-final metrics use the shared evaluator. Optional ClearML uploads are explicit
-and sanitized; tracking failure leaves local artifacts and a pending-event file.
-
-The comparison defaults to RF-DETR run `20260926T153802Z-v2-f35e9e` and the
-newest compatible completed YOLO runs. Explicit run paths can be set in its
-configuration cell. It verifies current pixels against RF-DETR's saved image inventory, reproduces
-its archived accuracy metrics, measures
-fresh latency for all models, and saves tables/figures under
-`output_model_comparison/runs/<comparison>/`. The archived RF-DETR predictions
-include low-confidence output index 11 outside the eleven-class taxonomy.
-These are preserved in an audit file and excluded from expanded reports only
-when below its frozen threshold; original COCO and operating scores must match.
-
-Interpret this as a comparison of model recipes: RF-DETR used 576 pixels,
-class-aware sampling, and up to 50 epochs, while YOLO uses 640 pixels, natural
-sampling, and up to 200 epochs. Pretraining, model capacity, and postprocessing
-also differ. Report accuracy and latency leaders separately. Local CPU timings
-do not establish performance on a particular edge device.
-
-To regenerate clean notebooks or run bounded verification:
-
-```bash
-uv run --all-extras python scripts/create_baseline_notebooks.py
-uv run --all-extras python -m unittest discover -s tests -p 'test_yolo_baselines.py' -v
-uv run --all-extras python scripts/smoke_yolo_baselines.py --check-resume
-```
-
-The smoke workflow uses only 22 training and 11 validation/test images, two
-training epochs, and short benchmarks. Smoke runs are separate from production
-baselines and cannot enter the default comparison. Preparation downloads the
-pinned original YOLOv5 source and pretrained assets when absent; it does not
-run the full experiments or modify the existing RF-DETR notebook.
-
-
-## Dataset download and setup
-
-To skip running the full audit and export pipeline from scratch, download the pre-built, audited multiclass v2 COCO export archive:
-
-- **Google Drive link:** [`squirrel-v2-audited-coco.zip` (Google Drive)](https://drive.google.com/file/d/1WWIY89soGJR2hDTC6zQyS0NiTU_e5AgV/view?usp=sharing)
-- **Archive size:** ~2.9 GB compressed (~3.0 GB uncompressed)
-- **Format:** COCO detection format (RGB images + JSON annotations)
-- **Classes (11):** 10 squirrel species (`Callosciurus erythraeus`, `Sciurus aureogaster`, `Sciurus carolinensis`, `Sciurus granatensis`, `Sciurus griseus`, `Sciurus lis`, `Sciurus niger`, `Sciurus vulgaris`, `Tamiasciurus douglasii`, `Tamiasciurus hudsonicus`) plus `generic_squirrel`.
-- **Splits:** 8,554 images and 9,109 bounding-box annotations across `train` (5,988), `valid` (1,282), and `test` (1,284).
-- **Leakage mitigation:** Identical observations and pHash perceptual risk groups (Hamming distance $\le 4$) are grouped into single splits; false positives (e.g., tracks, domestic cats, raccoons, stationary branches) and exact pixel duplicates have been removed. Includes the `.complete.json` manifest required by the training notebooks.
-
-### Guided installation
-
-#### Option 1: Command line (`gdown`)
-
-You can download and extract directly using `gdown` via `uv`:
-
-```bash
-mkdir -p data
-uv run --with gdown gdown "https://drive.google.com/uc?id=1WWIY89soGJR2hDTC6zQyS0NiTU_e5AgV" -O data/squirrel-v2-audited-coco.zip
-unzip -q data/squirrel-v2-audited-coco.zip -d data/
-```
-
-#### Option 2: Manual download
-
-1. Download [`squirrel-v2-audited-coco.zip`](https://drive.google.com/file/d/1WWIY89soGJR2hDTC6zQyS0NiTU_e5AgV/view?usp=sharing) from Google Drive.
-2. Move the downloaded file into the `data/` folder in the project root (`data/squirrel-v2-audited-coco.zip`).
-3. Extract the archive into `data/`:
-
-```bash
-mkdir -p data
-unzip -q data/squirrel-v2-audited-coco.zip -d data/
-```
-
-### Verification
-
-Ensure the extracted directory structure matches the layout expected by the notebooks:
+## Required repository structure
 
 ```text
-data/squirrel-v2-audited-coco/
-├── .complete.json
-├── decisions_applied.json
-├── export_summary.json
-├── train/
-│   ├── _annotations.coco.json
-│   └── *.jpg
-├── valid/
-│   ├── _annotations.coco.json
-│   └── *.jpg
-└── test/
-    ├── _annotations.coco.json
-    └── *.jpg
+code/                       Scripts, package source, notebooks and tests
+  notebooks/                Three-model experiments, comparison and older workflows
+  src/csci_635_ml_project/   Data conversion, training orchestration and evaluation
+  scripts/                  Data audit/review/export and verification commands
+  tests/                    Unit tests and notebook checks
+  presentation/             Slide/figure authoring code
+resources/                  Presentation, references, documentation and reports
+  presentation/             Current final slides, figures, credits and fonts
+  reports/                  Comparison report and curated original evidence
+  docs/                     Examiner, reproduction, workflow and validation guides
+  guidelines/               Supplied instructor requirements
+  paper/                    Historical manuscript status
+  references.md             Model, dataset and evaluation references
+data/                       Download instructions and small identity manifests
+README.md                   Project overview, team and entry points
+requirements.txt            Exported dependency versions, including optional extras
+pyproject.toml              Python package/dependency configuration
+uv.lock                     Locked environment
 ```
 
-Run a quick check:
+Large datasets, downloaded weights, credentials and generated run directories are ignored by Git. `data/` contains their setup instructions and identity metadata rather than multi-gigabyte binaries.
 
-```bash
-# Verify the presence of splits and the completion manifest
-ls -la data/squirrel-v2-audited-coco/
+## Quick verification without a dataset
+
+The submission checker uses only Python's standard library:
+
+```sh
+python3 code/scripts/check_submission.py
 ```
 
-Once extracted, you can directly run [`squirrel_detection_rfdetr_medium_v2.ipynb`](squirrel_detection_rfdetr_medium_v2.ipynb), [`squirrel_detection_yolo26_medium_v2.ipynb`](squirrel_detection_yolo26_medium_v2.ipynb), or [`squirrel_detection_yolov5_medium_v2.ipynb`](squirrel_detection_yolov5_medium_v2.ipynb).
+It checks the submitted structure, local documentation links, notebook syntax/format, reported counts, evidence hashes and excluded large artifacts. This verifies repository contents rather than model accuracy from new inference.
+
+For the full fixture-based test suite, install the environment first:
+
+```sh
+uv sync --locked --all-extras
+uv run --all-extras python code/run_tests.py
+```
+
+Use Python 3.13. These tests do not train models or download the dataset. The integration-test class for the earlier raw `squirrel-v2-clean` export skips when that optional data is absent. See [the validation record](resources/docs/submission_validation.md) for the actual checks performed.
+
+## Run the final experiments
+
+1. Follow [data/README.md](data/README.md) to obtain and verify the audited COCO archive.
+2. Run `uv sync --locked --all-extras` from the repository root.
+3. Start Jupyter with `uv run --all-extras jupyter lab` and select the project environment.
+4. Open and run these notebooks in order, reviewing their configuration and GPU probes before training:
+
+| Notebook | Purpose |
+| --- | --- |
+| [RF-DETR multiclass](code/notebooks/squirrel_detection_rfdetr_medium_v2.ipynb) | RF-DETR training and evaluation |
+| [YOLO26 multiclass](code/notebooks/squirrel_detection_yolo26_medium_v2.ipynb) | Primary and secondary YOLO26 heads |
+| [Original YOLOv5 multiclass](code/notebooks/squirrel_detection_yolov5_medium_v2.ipynb) | Pinned original YOLOv5 baseline |
+| [Model comparison](code/notebooks/squirrel_detection_model_comparison_v2.ipynb) | Compare compatible completed runs |
+
+Full training requires substantial GPU compute. The archived runs used an NVIDIA GeForce RTX 5060 Ti and completed 50, 140 and 177 epochs respectively. Retraining is a new experiment and may differ across environments. Exact recomputation of the archived scores additionally requires the original external checkpoints and predictions, identified in [data/artifacts.json](data/artifacts.json).
+
+The [detailed workflow reference](resources/docs/workflows.md) documents audit/export, resuming runs, optional tracking and the earlier single-class experiment. The separate Colab notebook is preserved under `code/notebooks/` and is not the source of the primary three-model comparison.
+
+## Interpretation and remaining work
+
+Checkpoint/threshold selection uses validation data, while final scores use the held-out test set. The model configurations differ in input size, sampling, optimization and duration, so the ranking does not isolate architecture effects. The saved RF-DETR and YOLO timing protocols also differ. The project guideline asks for traditional and neural models; the completed comparison contains three neural detectors, and the traditional-model component remains outstanding. The [report](resources/reports/final_held_out_test_report.md) records these limits and further error analysis.
