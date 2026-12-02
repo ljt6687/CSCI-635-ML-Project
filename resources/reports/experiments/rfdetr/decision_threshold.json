@@ -1,0 +1,5 @@
+{
+  "threshold": 0.65,
+  "selection": "maximum validation F1 at IoU 0.50; ties choose highest",
+  "checkpoint_sha256": "50502f65c6316dd67e996b6fce3b821dd4056e8208ba1cc4eca8faecb2488c95"
+}

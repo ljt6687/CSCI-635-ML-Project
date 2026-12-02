@@ -1,0 +1,677 @@
+{
+  "schema_version": 1,
+  "kind": "curated_archived_experiment_reports",
+  "generated_by": "code/scripts/curate_experiment_reports.py",
+  "dataset_fingerprint": "96af70a0474fdebe578301d8703c0da2bc0e9b718ebab86a580c7ec883bc5b0b",
+  "snapshot_sha256": "4fdcfb2866904f852a966d8bbf6ee83029053c841e34d6cec5e46eb47aa207f3",
+  "primary_runs": {
+    "rfdetr": "output/runs/20260926T153802Z-v2-f35e9e",
+    "yolo26": "output_yolo26/runs/20260928T202126Z-e14d4f",
+    "yolov5": "output_yolov5/runs/20260929T154035Z-d7f2b6"
+  },
+  "metric_comparison_tolerance": 1e-09,
+  "primary_and_secondary_test_metrics_match_snapshot": true,
+  "raw_predictions_and_checkpoints_included": false,
+  "files": [
+    {
+      "path": "rfdetr/config.json",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/config.json",
+      "bytes": 441,
+      "sha256": "9b699d52b3f88dc2c1e929f811acbe77042f4623f647bd1c46615f6a8d426d06"
+    },
+    {
+      "path": "rfdetr/dataset_manifest.json",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/dataset_manifest.json",
+      "bytes": 2479,
+      "sha256": "c4e036c557e26e27b0ecaa59e792aa7d7a7b406e59c81cd4c0eab2a799f5bcb2"
+    },
+    {
+      "path": "rfdetr/decision_threshold.json",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/decision_threshold.json",
+      "bytes": 187,
+      "sha256": "94ba991086e7c1c930037556affbb8c96ed28b7bfa5a287c121942da8e15800f"
+    },
+    {
+      "path": "rfdetr/reports/class_distribution.csv",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/class_distribution.csv",
+      "bytes": 417,
+      "sha256": "17c05cf5f52f02144a3560866cd5e71a4df57c4897773be2d3bda8f52b8f28af"
+    },
+    {
+      "path": "rfdetr/reports/multiclass_split_distribution.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/multiclass_split_distribution.png",
+      "bytes": 86408,
+      "sha256": "fa0845c8484642c9a75108419190c50341a011d6f1d332a40386d8b3ece03923"
+    },
+    {
+      "path": "rfdetr/reports/test/confidence_curves.csv",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/test/confidence_curves.csv",
+      "bytes": 9388,
+      "sha256": "01aeb9a3e5d3f03adcaf6096411a5e79ab571284994ff04899a03164b5dfe6b1"
+    },
+    {
+      "path": "rfdetr/reports/test/metrics.json",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/test/metrics.json",
+      "bytes": 807,
+      "sha256": "90c09450d971c0902d605dfeac354c499a50fbb0afe41f4fd3f1505f1d4e0bbc"
+    },
+    {
+      "path": "rfdetr/reports/test/multiclass_confusion_matrix.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/test/multiclass_confusion_matrix.png",
+      "bytes": 141460,
+      "sha256": "8cdc3a22598b610cfcf02aaedf012cbc45f4cd43d8ca29c6ec37d1e7823ce094"
+    },
+    {
+      "path": "rfdetr/reports/test/precision_recall_f1_confidence.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/test/precision_recall_f1_confidence.png",
+      "bytes": 87170,
+      "sha256": "431c271b5871f0b7ba9038ba1117c0ee11794ec9eff56206a38ecfa5db9ab6f4"
+    },
+    {
+      "path": "rfdetr/reports/training_history.csv",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/training_history.csv",
+      "bytes": 53625,
+      "sha256": "bf1734abf6211b99fe8eeaa2d3ece4f1f27d5058e1fd8f9c3b069df47c32e293"
+    },
+    {
+      "path": "rfdetr/reports/training_losses.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/training_losses.png",
+      "bytes": 225660,
+      "sha256": "a245e72a0377ab536aa3c4c59252b2051e30936f4e9fdf93672516d957514df4"
+    },
+    {
+      "path": "rfdetr/reports/training_resources.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/training_resources.png",
+      "bytes": 37463,
+      "sha256": "65ea979ccbd8eaa14fc240c1d452779c4e96b1abea07ddc09d3a8bdee332552d"
+    },
+    {
+      "path": "rfdetr/reports/training_validation_metrics.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/training_validation_metrics.png",
+      "bytes": 113055,
+      "sha256": "c9e364d7b310fcfb2e55b0f0ec362bec9e83e5ee4f3b5c652a1945cf8068ab06"
+    },
+    {
+      "path": "rfdetr/reports/valid/confidence_curves.csv",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/valid/confidence_curves.csv",
+      "bytes": 9433,
+      "sha256": "f175b66aa4c44e72097cb06955c9f3eda71d0160e3935fc75b5be20cb59ca3dc"
+    },
+    {
+      "path": "rfdetr/reports/valid/metrics.json",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/valid/metrics.json",
+      "bytes": 793,
+      "sha256": "07ca7d80a3de7f0c83e651c1af2e54f1fbcc68c4b8098ac77b67d9c571dd6911"
+    },
+    {
+      "path": "rfdetr/reports/valid/multiclass_confusion_matrix.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/valid/multiclass_confusion_matrix.png",
+      "bytes": 141098,
+      "sha256": "188d331719c854195d692acc6a59884bc54451d9f49fc0ce11455033051b8baf"
+    },
+    {
+      "path": "rfdetr/reports/valid/precision_recall_f1_confidence.png",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/valid/precision_recall_f1_confidence.png",
+      "bytes": 86240,
+      "sha256": "51f599b038b2e866120e364a6aee95ef10937906f9025cfb3d7230139b5db7a8"
+    },
+    {
+      "path": "rfdetr/reports/validation_test_comparison.csv",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/reports/validation_test_comparison.csv",
+      "bytes": 551,
+      "sha256": "6f254c8f12b2886af8fedfeb70692d8023d325ca48c6b624e4fc7c047fc01ad4"
+    },
+    {
+      "path": "rfdetr/training_complete.json",
+      "source_path": "output/runs/20260926T153802Z-v2-f35e9e/training_complete.json",
+      "bytes": 152,
+      "sha256": "e70ee345c8daa4c5753374b090612b040bbf16f7ec8591eb697319f745fb53bd"
+    },
+    {
+      "path": "yolo26/benchmarks/accuracy/cpu.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/benchmarks/accuracy/cpu.json",
+      "bytes": 3329,
+      "sha256": "c0218763abe1f74510b6eaf2fd8fb666af23ff824f767358a2127d4e5c94b8ce"
+    },
+    {
+      "path": "yolo26/benchmarks/accuracy/cuda.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/benchmarks/accuracy/cuda.json",
+      "bytes": 3346,
+      "sha256": "6a81361485e73a7f5d79de0fe06c332ee370a4eff9707f4c730ddffbe4b9422e"
+    },
+    {
+      "path": "yolo26/benchmarks/end2end/cpu.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/benchmarks/end2end/cpu.json",
+      "bytes": 3328,
+      "sha256": "69532eac79f3c9a92d85a699348a38aed78e4baaffc3faee10cd5c080d20e4a4"
+    },
+    {
+      "path": "yolo26/benchmarks/end2end/cuda.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/benchmarks/end2end/cuda.json",
+      "bytes": 3343,
+      "sha256": "d9601d5742e2e835a3a142dfe80e78a08fdea92341aa7693df8431f1e01daba3"
+    },
+    {
+      "path": "yolo26/config.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/config.json",
+      "bytes": 530,
+      "sha256": "b36ee01a1b2aab9414173286802df886b75b4003f929b402d23fce8623af728a"
+    },
+    {
+      "path": "yolo26/dataset_manifest.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/dataset_manifest.json",
+      "bytes": 2480,
+      "sha256": "e03831d5cc4bb702e325aad6da1698b077e445e970dc314682edd32288ef8fe2"
+    },
+    {
+      "path": "yolo26/decision_threshold.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/decision_threshold.json",
+      "bytes": 313,
+      "sha256": "3d83c920ef6fed0842013bf7c63ff374ef18e429270d553b2c3b3cd4106fdc70"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/coco_summary.txt",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/coco_summary.txt",
+      "bytes": 1205,
+      "sha256": "aa927def8c8366faa8f135033f306d8d0755e454af0c8f553723c19ca113186e"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/confidence_curves.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/confidence_curves.csv",
+      "bytes": 9310,
+      "sha256": "313107188c668ce6352722e3f9dd4ae2edd3ae904da4e727cba513ef4802bb1f"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/confidence_curves.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/confidence_curves.png",
+      "bytes": 83532,
+      "sha256": "e056f42212add15c8b471b1d8adbce5f4b01b3c1837e4067f4282a17a7ada6a5"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/confusion_counts.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/confusion_counts.csv",
+      "bytes": 759,
+      "sha256": "8780034931cafd5ba8b52b2445cca42ca6ce074e21fce31f5b9865181af54f2e"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/confusion_counts.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/confusion_counts.png",
+      "bytes": 139840,
+      "sha256": "7d4c2fcdd0b041ce09034dcead9e5f2c7bc4b323bb8fcc301f03c9229d9b2e74"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/confusion_normalized.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/confusion_normalized.csv",
+      "bytes": 2463,
+      "sha256": "0eae6a630aeead665f33e9cf955a3ef843996173531a31d0e8aa03080f12ec91"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/confusion_normalized.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/confusion_normalized.png",
+      "bytes": 166973,
+      "sha256": "ca045f46e752f8ee66a928edb5e2555216b57f8026f8a5daafac4b00bf84bd4f"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/metrics.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/metrics.json",
+      "bytes": 4559,
+      "sha256": "1f3e1a88ffb28f9bbcfffd67f75d768a3a3524cf97394ef204106740c4ff6928"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/micro_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/micro_pr.png",
+      "bytes": 47103,
+      "sha256": "4dd886d3848a8a1cf12d846b3f216a51c18edec749a20dc55e063136c7b5f25f"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/per_class_metrics.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/per_class_metrics.csv",
+      "bytes": 1452,
+      "sha256": "8548786e10c71711c0dceb640fe94168628d589e58196bdcc0b78a217901f488"
+    },
+    {
+      "path": "yolo26/reports/end2end/test/per_class_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/test/per_class_pr.png",
+      "bytes": 187123,
+      "sha256": "f6d6706527c6bc6de4db6d51cea5fb529c9a993219c29002c3fc11fb78a28a4e"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/coco_summary.txt",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/coco_summary.txt",
+      "bytes": 1205,
+      "sha256": "5a5383de636b139cc6eb52179a7a67ab6617e77f4ed63d33208414e88a3a4af2"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/confidence_curves.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/confidence_curves.csv",
+      "bytes": 9300,
+      "sha256": "410af6108941481d31915a42fa79400777e70f143842103a3e35e1ce7114b13f"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/confidence_curves.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/confidence_curves.png",
+      "bytes": 82888,
+      "sha256": "9d56ff8507948c7dfb37974505ef77dc93752e5a898c8de771ea0c50d0b4e73b"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/confusion_counts.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/confusion_counts.csv",
+      "bytes": 761,
+      "sha256": "198f266f2f1c4f82d85eb7a09078893c6e4acc93118e01f64087e6a9f8d5688d"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/confusion_counts.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/confusion_counts.png",
+      "bytes": 138181,
+      "sha256": "e613d5c25204386878170d39bb04699521d996a3fc593f22d1668692d0216448"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/confusion_normalized.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/confusion_normalized.csv",
+      "bytes": 2525,
+      "sha256": "eb238a4dc12f274746f97fdf11cfa619fb4810f48de7a31d393028f8f9bf3d86"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/confusion_normalized.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/confusion_normalized.png",
+      "bytes": 166410,
+      "sha256": "1b4b9a67a9bba7a41ec726d9b39571329a1bff0c5df09606d131438fb38f3866"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/metrics.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/metrics.json",
+      "bytes": 4529,
+      "sha256": "9f8afd919490693c3603c0ffa7b40ad28e3882f9c5be542a4d1a513c202974fd"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/micro_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/micro_pr.png",
+      "bytes": 47527,
+      "sha256": "f23e3f7c01fceace24a1c67ee3feba26379e8e084c5332997e6266c0fa19f009"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/per_class_metrics.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/per_class_metrics.csv",
+      "bytes": 1422,
+      "sha256": "7e4ccbacf4564734e8fff6c93ec091c3f74ca5ccf44b706f4fb887242944eaea"
+    },
+    {
+      "path": "yolo26/reports/end2end/valid/per_class_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/end2end/valid/per_class_pr.png",
+      "bytes": 188322,
+      "sha256": "7e012954936a698dc58388aba92e340f3b17b5465a09e01676d2f113632dec00"
+    },
+    {
+      "path": "yolo26/reports/learning_rates.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/learning_rates.png",
+      "bytes": 81552,
+      "sha256": "0b8a230b47a14b9f225ec36d09c266c44ef221507a595973510e23034c43df24"
+    },
+    {
+      "path": "yolo26/reports/resources.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/resources.png",
+      "bytes": 46343,
+      "sha256": "d09d35f4f9076d7c82930b2492c65a9a8581620bf44a03503edb15c9e3955741"
+    },
+    {
+      "path": "yolo26/reports/test/coco_summary.txt",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/coco_summary.txt",
+      "bytes": 1205,
+      "sha256": "500f084515195318988853b3f9fac28ecbfa1bca92d81ab399b0fc43551cebe4"
+    },
+    {
+      "path": "yolo26/reports/test/confidence_curves.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/confidence_curves.csv",
+      "bytes": 9182,
+      "sha256": "ac7dac668df3a8dbdbc5d6a601933f313ce29d26b0acd2cd317d75fd0a3e1369"
+    },
+    {
+      "path": "yolo26/reports/test/confidence_curves.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/confidence_curves.png",
+      "bytes": 79210,
+      "sha256": "7c2f42f0c6af17479d349823a3ef97676c85a059719f5b4e1448665f8f458f41"
+    },
+    {
+      "path": "yolo26/reports/test/confusion_counts.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/confusion_counts.csv",
+      "bytes": 756,
+      "sha256": "5bfd49f2eb45b1e273f4d780ed9c7c62a8ac3d632f42700e9fe4568295346beb"
+    },
+    {
+      "path": "yolo26/reports/test/confusion_counts.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/confusion_counts.png",
+      "bytes": 139981,
+      "sha256": "61ead98d2cc7b8bccbc5c7860fc72dceeba0ce4956e55cbd952d04265e098ab7"
+    },
+    {
+      "path": "yolo26/reports/test/confusion_normalized.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/confusion_normalized.csv",
+      "bytes": 2330,
+      "sha256": "b29e57c2e9af1c7a5376eaa98408b39370f2de8743fc7aac27bce81cd749245b"
+    },
+    {
+      "path": "yolo26/reports/test/confusion_normalized.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/confusion_normalized.png",
+      "bytes": 166326,
+      "sha256": "59d163a14cb3f8e3afbe083e9b9803af96539d124201eede2dfd47fda4223cdc"
+    },
+    {
+      "path": "yolo26/reports/test/metrics.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/metrics.json",
+      "bytes": 4565,
+      "sha256": "f31dd4a6acc887473854ade0d80e15f243defff058403d86c806bdd459023377"
+    },
+    {
+      "path": "yolo26/reports/test/micro_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/micro_pr.png",
+      "bytes": 45699,
+      "sha256": "ed41f28519b89a967249ee25779f16e8f6bf3613aeb71584517b23137e324b25"
+    },
+    {
+      "path": "yolo26/reports/test/per_class_metrics.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/per_class_metrics.csv",
+      "bytes": 1453,
+      "sha256": "788943067af668f55fef00a38c2a0fb008c2727aa63a8ab9f8285d5c0cc60537"
+    },
+    {
+      "path": "yolo26/reports/test/per_class_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/test/per_class_pr.png",
+      "bytes": 163104,
+      "sha256": "3ffab4b0effbbb93e2185544591bd4ff4c068eeb527ead1f0e1755528fe3daf9"
+    },
+    {
+      "path": "yolo26/reports/training_history.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/training_history.csv",
+      "bytes": 28458,
+      "sha256": "00abbd1b0b1e1c76a57ce3b7a716416a04cfbcaac30dc5bda2f90dd477d69438"
+    },
+    {
+      "path": "yolo26/reports/training_validation_losses.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/training_validation_losses.png",
+      "bytes": 100743,
+      "sha256": "910d83679083ab3615702bf315547f69b6d6311c0f0099c82e2e83387f2c22fc"
+    },
+    {
+      "path": "yolo26/reports/valid/coco_summary.txt",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/coco_summary.txt",
+      "bytes": 1205,
+      "sha256": "dfdadbf019b9c109ecf49fe3cadb6546e4fd822326e65c5c0dfb7fc129410ee9"
+    },
+    {
+      "path": "yolo26/reports/valid/confidence_curves.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/confidence_curves.csv",
+      "bytes": 9093,
+      "sha256": "c566be7d7ec81b6d0ef953e738f950d9585914102b7c14ce88740f8f06e2985b"
+    },
+    {
+      "path": "yolo26/reports/valid/confidence_curves.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/confidence_curves.png",
+      "bytes": 78970,
+      "sha256": "19833c876280a268d77535f8b4b181a2b71be3dc00e2bc17a44dc1ef3e36f2e6"
+    },
+    {
+      "path": "yolo26/reports/valid/confusion_counts.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/confusion_counts.csv",
+      "bytes": 754,
+      "sha256": "2f4173583d148769aab16c069066d845171e27d7a3694f3be35fa88d0a54a468"
+    },
+    {
+      "path": "yolo26/reports/valid/confusion_counts.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/confusion_counts.png",
+      "bytes": 139792,
+      "sha256": "919b297a7084eee630e839b3ddd4758a0933b63846ff6d7ef27e23feb15366e2"
+    },
+    {
+      "path": "yolo26/reports/valid/confusion_normalized.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/confusion_normalized.csv",
+      "bytes": 2433,
+      "sha256": "924bee53d1463c5d60056892c1cc49f3d38760eceb32a04a6cc52b09c4eec77c"
+    },
+    {
+      "path": "yolo26/reports/valid/confusion_normalized.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/confusion_normalized.png",
+      "bytes": 166985,
+      "sha256": "a58596fce21774321010c02a81c03cd47a30145afbc2da94761554d38b4dc3ee"
+    },
+    {
+      "path": "yolo26/reports/valid/metrics.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/metrics.json",
+      "bytes": 4512,
+      "sha256": "1c354c32f8df85f4c8d0745dec2e2ff9e74724088617cec3a72e4c8a4754dae6"
+    },
+    {
+      "path": "yolo26/reports/valid/micro_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/micro_pr.png",
+      "bytes": 45049,
+      "sha256": "8f7805620059a86b7ae774c80c0ab98594c87d0eb9524bdfbce055dcba629399"
+    },
+    {
+      "path": "yolo26/reports/valid/per_class_metrics.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/per_class_metrics.csv",
+      "bytes": 1417,
+      "sha256": "203f1d6c10a5c52be8cc34e4d9e1a66183668b187d60964044eb3a3269c9115d"
+    },
+    {
+      "path": "yolo26/reports/valid/per_class_pr.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/valid/per_class_pr.png",
+      "bytes": 167176,
+      "sha256": "15df2ac63b3cb55b27bbf4c0842e90ce5c84712882df075ee9eb297ccf8ed89f"
+    },
+    {
+      "path": "yolo26/reports/validation_metrics.png",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/validation_metrics.png",
+      "bytes": 166030,
+      "sha256": "136ce4f4fd813cb2316ad2e8680bb308aa3b8d6c229d538771209a4cb57fdef8"
+    },
+    {
+      "path": "yolo26/reports/validation_test_comparison.csv",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/reports/validation_test_comparison.csv",
+      "bytes": 549,
+      "sha256": "17a9bbcba464be869454f134fce0b314a1fe77987c416f2236a0fc27d6c2c044"
+    },
+    {
+      "path": "yolo26/training_complete.json",
+      "source_path": "output_yolo26/runs/20260928T202126Z-e14d4f/training_complete.json",
+      "bytes": 227,
+      "sha256": "1ae12e0279c11438797d62e08734e2fc21cbb3ee7d062ba486eab16935eeaa22"
+    },
+    {
+      "path": "yolov5/benchmarks/accuracy/cpu.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/benchmarks/accuracy/cpu.json",
+      "bytes": 3328,
+      "sha256": "51da163f9cce337b9c41b4f97c46d1a2695ca71f4c74215fb709b248e734a7f5"
+    },
+    {
+      "path": "yolov5/benchmarks/accuracy/cuda.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/benchmarks/accuracy/cuda.json",
+      "bytes": 3347,
+      "sha256": "985f99c3c6ae68a7e4d1d678bbc85fd71f1ff9c77449275901369b73328db68d"
+    },
+    {
+      "path": "yolov5/config.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/config.json",
+      "bytes": 515,
+      "sha256": "bd9d87cefd8daadb382a603822b5524f7d17277379a6399ff8c45b3519cc49f7"
+    },
+    {
+      "path": "yolov5/dataset_manifest.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/dataset_manifest.json",
+      "bytes": 2480,
+      "sha256": "e03831d5cc4bb702e325aad6da1698b077e445e970dc314682edd32288ef8fe2"
+    },
+    {
+      "path": "yolov5/decision_threshold.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/decision_threshold.json",
+      "bytes": 313,
+      "sha256": "d607dd19418b8773aa112cd455475a158b37dbb94730d7f6ef554998159d2264"
+    },
+    {
+      "path": "yolov5/reports/resources.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/resources.png",
+      "bytes": 50546,
+      "sha256": "884824fda92911d54650964888b733d6e6d8aea5b2bd12d9d21cdec1ff07d3e4"
+    },
+    {
+      "path": "yolov5/reports/test/coco_summary.txt",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/coco_summary.txt",
+      "bytes": 1205,
+      "sha256": "58db8e8783a4e28beef4b82ee60acdf69b6d154398485f01a58eadba1ca6830f"
+    },
+    {
+      "path": "yolov5/reports/test/confidence_curves.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/confidence_curves.csv",
+      "bytes": 9263,
+      "sha256": "4253332ece1a5fec526ff248d34134694243bf638cecd8fc2069f034ca66ff29"
+    },
+    {
+      "path": "yolov5/reports/test/confidence_curves.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/confidence_curves.png",
+      "bytes": 83476,
+      "sha256": "7556e36e8edcfa6bc59fe04f179d3435e56067995ed1353dcb4fdc2179e986ba"
+    },
+    {
+      "path": "yolov5/reports/test/confusion_counts.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/confusion_counts.csv",
+      "bytes": 754,
+      "sha256": "c8ab0c789aee60047251684e73d421daa739118c09226382e186f5213b495aea"
+    },
+    {
+      "path": "yolov5/reports/test/confusion_counts.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/confusion_counts.png",
+      "bytes": 138486,
+      "sha256": "f0e56b275e5f279287731195046d95ee3afa80c810936b9bf16b7d776010306a"
+    },
+    {
+      "path": "yolov5/reports/test/confusion_normalized.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/confusion_normalized.csv",
+      "bytes": 2462,
+      "sha256": "794c25ea8a7015b90a25b7c976bbca156c45e52a599ccd67a1c204efddf6934e"
+    },
+    {
+      "path": "yolov5/reports/test/confusion_normalized.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/confusion_normalized.png",
+      "bytes": 166136,
+      "sha256": "e53cdd59c3d6df82c70c72b18e48f30313866cfeb2d4fe45564ce78928831661"
+    },
+    {
+      "path": "yolov5/reports/test/metrics.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/metrics.json",
+      "bytes": 4566,
+      "sha256": "cadef4f17054d8438c5cd263d8cce83fbc231a4eeb0b2816930166135f9e850d"
+    },
+    {
+      "path": "yolov5/reports/test/micro_pr.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/micro_pr.png",
+      "bytes": 46527,
+      "sha256": "e2ae5d53e38b6efa83d3ec8ed034da4601d351ca6588271faa2fd9b2962e7c47"
+    },
+    {
+      "path": "yolov5/reports/test/per_class_metrics.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/per_class_metrics.csv",
+      "bytes": 1457,
+      "sha256": "85902c85889ab72fe56591e07bed50f1bf7075a858da32a9f77cfc745a959a7d"
+    },
+    {
+      "path": "yolov5/reports/test/per_class_pr.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/test/per_class_pr.png",
+      "bytes": 174617,
+      "sha256": "ea3fb5a12f3cf2b05d69a84110cbc0aa460dd289ab8f49466352dfa9c1e8f8c4"
+    },
+    {
+      "path": "yolov5/reports/training_history.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/training_history.csv",
+      "bytes": 27538,
+      "sha256": "c55c980cb4d0e8450551d0b12b32c0d0f6bf68f6e46052fef4189381423db77d"
+    },
+    {
+      "path": "yolov5/reports/training_validation_losses.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/training_validation_losses.png",
+      "bytes": 144219,
+      "sha256": "488f2aa04d8092c0abf47176a42ff017e22461fb21f972c0f8c935375d5c346b"
+    },
+    {
+      "path": "yolov5/reports/valid/coco_summary.txt",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/coco_summary.txt",
+      "bytes": 1205,
+      "sha256": "144b36b49fa286a38d3678fdf7e42ff0c4aa83860740d582bb82996ac79f1f06"
+    },
+    {
+      "path": "yolov5/reports/valid/confidence_curves.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/confidence_curves.csv",
+      "bytes": 9195,
+      "sha256": "9fa8499d726f815c2c161d24f6c7327bef89dbdeae29d94cead6ff488838f818"
+    },
+    {
+      "path": "yolov5/reports/valid/confidence_curves.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/confidence_curves.png",
+      "bytes": 80971,
+      "sha256": "6610a24c3f7c531114996440968ad0bee6eb74aeac748d029ebf73f9d0081ec3"
+    },
+    {
+      "path": "yolov5/reports/valid/confusion_counts.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/confusion_counts.csv",
+      "bytes": 754,
+      "sha256": "1a3df43c45f3b80e4dde6a6a791e8aaca67135bb0021ed5f1ecc35664e2b0d3a"
+    },
+    {
+      "path": "yolov5/reports/valid/confusion_counts.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/confusion_counts.png",
+      "bytes": 139025,
+      "sha256": "b00ff914f5c05ed607b18abf429df30f5cec62321ced8c39e954d628ec315f6e"
+    },
+    {
+      "path": "yolov5/reports/valid/confusion_normalized.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/confusion_normalized.csv",
+      "bytes": 2341,
+      "sha256": "b1af8ae64c80b1f634f6baf09d2cf57b7a677c6257e15382d7fdcfdb5c123fb0"
+    },
+    {
+      "path": "yolov5/reports/valid/confusion_normalized.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/confusion_normalized.png",
+      "bytes": 166852,
+      "sha256": "4067498a22d9854f2cfd1717ab027d6e6eafe6f0888ed34ce8de0c55ab274a07"
+    },
+    {
+      "path": "yolov5/reports/valid/metrics.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/metrics.json",
+      "bytes": 4522,
+      "sha256": "091ded2fa08cda4bd59c3f00f4a7621a7c4d2d273d8f07628d8ef5631cfcd0e4"
+    },
+    {
+      "path": "yolov5/reports/valid/micro_pr.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/micro_pr.png",
+      "bytes": 47344,
+      "sha256": "109b9645630557656c528e084ec46c30f2b628946eb0711f25ac85c58f6e7ce4"
+    },
+    {
+      "path": "yolov5/reports/valid/per_class_metrics.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/per_class_metrics.csv",
+      "bytes": 1413,
+      "sha256": "8710f3c0461e48c43633344e377c164554f7e9a2570fcf5673867b46ef7e39e1"
+    },
+    {
+      "path": "yolov5/reports/valid/per_class_pr.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/valid/per_class_pr.png",
+      "bytes": 168797,
+      "sha256": "acbc1bdba7e71231d33fbaef543ded3df8d984bb286b5bdb0510639badb8ce9c"
+    },
+    {
+      "path": "yolov5/reports/validation_metrics.png",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/validation_metrics.png",
+      "bytes": 152037,
+      "sha256": "caad6359c6bbe8ed0ba52646cd558d3cdebaaeb856a1e0587810ed386fd8ff8f"
+    },
+    {
+      "path": "yolov5/reports/validation_test_comparison.csv",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/reports/validation_test_comparison.csv",
+      "bytes": 560,
+      "sha256": "54826bf8a9b157c54c59c020995b6c5e6d218c72254e77102536c11d4c65469d"
+    },
+    {
+      "path": "yolov5/training_complete.json",
+      "source_path": "output_yolov5/runs/20260929T154035Z-d7f2b6/training_complete.json",
+      "bytes": 257,
+      "sha256": "f23f8dd62a6896db581ddb6fc1e3f75904b48d97d04daaf6526ef75a71f52621"
+    }
+  ]
+}

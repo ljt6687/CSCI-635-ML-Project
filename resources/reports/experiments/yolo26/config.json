@@ -1,0 +1,29 @@
+{
+  "model": "yolo26",
+  "epochs": 200,
+  "patience": 30,
+  "imgsz": 640,
+  "seed": 42,
+  "batch_candidates": [
+    16,
+    8,
+    4
+  ],
+  "workers": 4,
+  "amp": true,
+  "save_period": 10,
+  "optimizer": "auto",
+  "prediction_floor": 0.0001,
+  "max_detections": 100,
+  "matching_iou": 0.5,
+  "nms_iou": 0.7,
+  "heads": [
+    "accuracy",
+    "end2end"
+  ],
+  "ultralytics_version": "8.4.164",
+  "yolov5_commit": "402e17ddf820996f51a191cbb798376e1144f069",
+  "benchmark_images": 200,
+  "benchmark_warmup": 20,
+  "cpu_threads": 1
+}

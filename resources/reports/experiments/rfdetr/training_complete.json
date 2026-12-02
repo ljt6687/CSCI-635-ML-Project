@@ -1,0 +1,5 @@
+{
+  "best_checkpoint": "checkpoint_best_total.pth",
+  "sha256": "50502f65c6316dd67e996b6fce3b821dd4056e8208ba1cc4eca8faecb2488c95",
+  "max_epochs": 50
+}
