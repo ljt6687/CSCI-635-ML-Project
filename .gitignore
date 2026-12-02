@@ -227,3 +227,4 @@ output_model_comparison/
 !.env.example
 rf-detr-medium.pth
 research
+yolov5
