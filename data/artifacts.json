@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "name": "squirrel-v2-audited-coco",
+    "download_url": "https://drive.google.com/file/d/1WWIY89soGJR2hDTC6zQyS0NiTU_e5AgV/view",
+    "archive_sha256": "9f0c1839e2d0a5103698615af431677b320f3e2007ec1e5e549b0c423f8ca66a",
+    "archive_bytes": 3102339517,
+    "uncompressed_bytes": 3109632431,
+    "dataset_fingerprint": "96af70a0474fdebe578301d8703c0da2bc0e9b718ebab86a580c7ec883bc5b0b",
+    "annotation_sha256": {
+      "train": "933aeccb8b9d7f2617c682fc364fdc1d23bb39cab4148ca821de9445599c0627",
+      "valid": "faba229768795d770c922f85fb18ec1ab107361079d8f2a095f0591a822eca2a",
+      "test": "d9926aaaa3b39fa452da5de4a0585bf221ef4dc6780088b805bb99d1f43dde85"
+    }
+  },
+  "models": {
+    "rfdetr": {
+      "run": "output/runs/20260926T153802Z-v2-f35e9e",
+      "checkpoint_sha256": "50502f65c6316dd67e996b6fce3b821dd4056e8208ba1cc4eca8faecb2488c95",
+      "frozen_confidence_threshold": 0.65,
+      "checkpoint_download_url": null,
+      "availability": "External original experiment artifact; not included in Git"
+    },
+    "yolo26": {
+      "run": "output_yolo26/runs/20260928T202126Z-e14d4f",
+      "checkpoint_sha256": "ea72f3f84f810db85d652d7b9a8942b0174c9caa0b9d4593b16cb81503f58f42",
+      "frozen_confidence_threshold": 0.62,
+      "checkpoint_download_url": null,
+      "availability": "External original experiment artifact; not included in Git"
+    },
+    "yolov5": {
+      "run": "output_yolov5/runs/20260929T154035Z-d7f2b6",
+      "checkpoint_sha256": "bea84a654c15db4bd6a02eb978fed10724b9f3659d582c2d224c8a20a3eadb9c",
+      "frozen_confidence_threshold": 0.61,
+      "checkpoint_download_url": null,
+      "availability": "External original experiment artifact; not included in Git"
+    }
+  }
+}
