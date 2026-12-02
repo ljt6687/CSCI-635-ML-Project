@@ -51,7 +51,7 @@ ax.legend(loc='lower center', ncol=3, frameon=False, fontsize=15)
 fig.savefig(OUT / 'validation_f1.png', dpi=180)
 plt.close(fig)
 
-snapshot = json.loads((REPO / 'reports/final_held_out_test_metrics.json').read_text())
+snapshot = json.loads((REPO / 'resources/reports/final_held_out_test_metrics.json').read_text())
 counts = np.asarray(snapshot['models']['rfdetr']['confusion'])
 labels = ['C. erythraeus', 'S. aureogaster', 'S. carolinensis', 'S. granatensis',
           'S. griseus', 'S. lis', 'S. niger', 'S. vulgaris',

@@ -9,7 +9,7 @@ const {Presentation,PresentationFile}=await import(process.env.ARTIFACT_TOOL_MOD
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const BUILD=process.env.SQUIRREL_PRESENTATION_BUILD||path.join(ROOT,'.presentation-build');
 const FIG=path.join(ROOT,'resources/presentation/figures');
-const evidence=JSON.parse(await fs.readFile(path.join(ROOT,'reports/final_held_out_test_metrics.json'),'utf8'));
+const evidence=JSON.parse(await fs.readFile(path.join(ROOT,'resources/reports/final_held_out_test_metrics.json'),'utf8'));
 const p=Presentation.create({slideSize:{width:1280,height:720}});
 p.theme.defaultFont='Roboto';
 const O='#F76902',INK='#161616',GRAY='#555555',LIGHT='#E5E5E5',WHITE='#FFFFFF',BLUE='#009CBD';
@@ -62,7 +62,7 @@ table(s,[['Split','Images','Objects'],['Training','5,988','6,379'],['Validation'
 text(s,'8,451',850,240,310,65,46,O,true);text(s,'images from iNaturalist\ncollections',850,310,330,86,25,INK);
 text(s,'103',850,429,300,52,38,INK,true);text(s,'from other source collections',850,487,335,70,24,GRAY);
 text(s,'The test set contains 1,380 labeled objects.',75,585,1110,45,25,GRAY);
-notes(s,'Source: reports/final_held_out_test_report.md and audited COCO annotations. Source labels: inaturalist_bulk 8,302, inaturalist 149, harrybaines 87, meyer_trailcam 16. Counts are images unless labeled objects. The data is predominantly iNaturalist, not the published iNaturalist benchmark.');
+notes(s,'Source: resources/reports/final_held_out_test_report.md and audited COCO annotations. Source labels: inaturalist_bulk 8,302, inaturalist 149, harrybaines 87, meyer_trailcam 16. Counts are images unless labeled objects. The data is predominantly iNaturalist, not the published iNaturalist benchmark.');
 
 s=base('Methods','Data preprocessing and class imbalance');
 const steps=[['Propose boxes','Initial detector'],['Review labels','Correct / remove'],['Group and split','Keep related images together']];
@@ -109,7 +109,7 @@ const maps=modelKeys.map(k=>Number(number(evidence.models[k].coco.mAP_50_95)));
 s.charts.add('bar',{position:{left:65,top:205,width:750,height:275},categories:names,series:[{name:'Test mAP50–95',values:maps,fill:O,points:[{idx:0,fill:O},{idx:1,fill:'#7C878E'},{idx:2,fill:'#A2AAAD'}]}],barOptions:{direction:'column',grouping:'clustered',gapWidth:100},hasLegend:false,titlePlacement:'none',xAxis:{textStyle:{typeface:FONT,fontSize:21},line:{fill:'#BBBBBB',width:1}},yAxis:{min:0,max:80,majorUnit:20,numberFormatCode:'0',textStyle:{typeface:FONT,fontSize:18},title:{text:'mAP50–95 (%)',textStyle:{typeface:FONT,fontSize:18}},majorGridlines:{fill:'#E5E5E5',width:1}},dataLabels:{showValue:true,numberFormatCode:'0.00',position:'outEnd',textStyle:{typeface:FONT,fontSize:23,bold:true}},chartFill:WHITE,plotAreaFill:WHITE});
 text(s,'12.98',895,245,310,70,48,O,true);text(s,'percentage-point lead\nover YOLO26',895,321,310,84,26,INK);
 table(s,[['Micro metric (%)',...names],...['precision','recall','f1'].map(k=>[k==='f1'?'F1':k[0].toUpperCase()+k.slice(1),...modelKeys.map(m=>number(evidence.models[m].operating[k]))])],75,491,1120,144,[340,260,260,260],21);
-notes(s,'Source: reports/final_held_out_test_metrics.json and final report. Primary heads only. RF-DETR mAP 66.1050%, YOLO26 53.1283%, YOLOv5 50.3944%. Differences are descriptive single-seed results. F1 and precision/recall use separately validation-selected thresholds. No statistically significant difference is claimed.');
+notes(s,'Source: resources/reports/final_held_out_test_metrics.json and final report. Primary heads only. RF-DETR mAP 66.1050%, YOLO26 53.1283%, YOLOv5 50.3944%. Differences are descriptive single-seed results. F1 and precision/recall use separately validation-selected thresholds. No statistically significant difference is claimed.');
 
 s=base('Results','Validation and test comparison','The model ranking was consistent on both splits.');
 table(s,[['Model','Valid mAP','Test mAP','Valid F1','Test F1'],['RF-DETR','67.11','66.11','77.83','76.81'],['YOLO26','52.84','53.13','72.31','72.49'],['YOLOv5','51.69','50.39','71.77','70.57']],75,244,1120,260,[320,200,200,200,200],26);

@@ -1,6 +1,21 @@
-# Squirrel detection · RF-DETR Medium
+# Squirrel detection and species classification
 
-The complete workflow is in [squirrel_detection_rfdetr_medium.ipynb](squirrel_detection_rfdetr_medium.ipynb): Roboflow v6 download, dataset audit and EDA, ClearML tracking, memory probe, training, validation/test reports, and verified best-weight export.
+**Developers:** Sunil Shrestha (ss3813), Md Abu Bakar Siddique (ms7607), and Lorenzo Tantalo (ljt6687).
+
+We compare RF-DETR Medium, YOLO26 Medium, and original YOLOv5 Medium for detecting ten squirrel species and a generic squirrel category. On an audited 8,554-image dataset, RF-DETR achieved 66.11% held-out COCO mAP50–95 under its training recipe. This is a one-seed comparison of different recipes, not an architecture ablation or a demonstration of individual re-identification.
+
+Start with the [dataset and reproduction guide](resources/docs/reproducibility.md), [held-out results](resources/reports/final_held_out_test_report.md), and [RIT-themed presentation](resources/presentation/squirrel_final_presentation_rit.pptx). The project guideline asks for both traditional and neural models; this project evaluates three neural detectors and does not yet meet that traditional-model component.
+
+## Repository map
+
+- `code/notebooks/`: experiment notebooks and model comparison; `Squirrel_Detection_YOLOv5.ipynb` is a separate Colab workflow.
+- `code/scripts/` and `code/src/`: data audit, conversion, experiment support, and evaluators.
+- `data/`: local datasets and weights (large files are ignored by Git).
+- `resources/`: project presentation and supporting material.
+- `resources/reports/`: tracked results snapshot and detailed held-out report.
+- `code/tests/`: focused unit and notebook checks.
+
+The complete workflow is in [code/notebooks/squirrel_detection_rfdetr_medium.ipynb](code/notebooks/squirrel_detection_rfdetr_medium.ipynb): Roboflow v6 download, dataset audit and EDA, ClearML tracking, memory probe, training, validation/test reports, and verified best-weight export.
 
 ## Multiclass v2 dataset audit and training
 
@@ -12,13 +27,13 @@ creating the versioned training export:
 ```bash
 # Review the completed audit and its evidence first.
 cat output/v2_annotation/audit_v2/report.md
-uv run python scripts/export_squirrel_v2_audited_coco.py
-uv run jupyter lab squirrel_detection_rfdetr_medium_v2.ipynb
+uv run python code/scripts/export_squirrel_v2_audited_coco.py
+uv run jupyter lab code/notebooks/squirrel_detection_rfdetr_medium_v2.ipynb
 ```
 
 The exporter stops unless the reviewed `decisions.json` has passing QA and no
 unresolved cases. To start a fresh audit, use a new output directory, such as
-`uv run python scripts/audit_squirrel_v2_purity.py --embeddings --output
+`uv run python code/scripts/audit_squirrel_v2_purity.py --embeddings --output
 output/v2_annotation/audit_v2_refresh`. A full audit refuses to overwrite an
 existing decision file. Continuation flags such as `--embeddings-only` update
 specific analyses while preserving reviewed decisions. Point the exporter at
@@ -45,7 +60,7 @@ first when validating a new export.
 
 ```bash
 uv sync --locked
-uv run jupyter lab squirrel_detection_rfdetr_medium.ipynb
+uv run jupyter lab code/notebooks/squirrel_detection_rfdetr_medium.ipynb
 ```
 
 Use the project `.venv` kernel. Python 3.13 and an NVIDIA CUDA GPU are required. The checked-in lockfile pins the tested environment. Fill the following variables privately in `.env` (never put values in the notebook):
@@ -84,17 +99,17 @@ Use the same immutable audited v2 COCO export with the two medium detection
 models. These are bounding-box detectors with eleven species classes, rather
 than image-only classifiers:
 
-- [YOLO26 Medium](squirrel_detection_yolo26_medium_v2.ipynb): pretrained
+- [YOLO26 Medium](code/notebooks/squirrel_detection_yolo26_medium_v2.ipynb): pretrained
   `yolo26m.pt`, with separate accuracy-oriented and NMS-free head reports.
-- [Original YOLOv5 Medium](squirrel_detection_yolov5_medium_v2.ipynb): pretrained
+- [Original YOLOv5 Medium](code/notebooks/squirrel_detection_yolov5_medium_v2.ipynb): pretrained
   anchor-based `yolov5m.pt` using a pinned original repository revision, rather
   than the newer YOLOv5u architecture.
-- [Three-model comparison](squirrel_detection_model_comparison_v2.ipynb): run
+- [Three-model comparison](code/notebooks/squirrel_detection_model_comparison_v2.ipynb): run
   after completing training and evaluation in both YOLO notebooks.
 
 ```bash
 uv sync --locked --all-extras
-uv run --all-extras jupyter lab squirrel_detection_yolo26_medium_v2.ipynb
+uv run --all-extras jupyter lab code/notebooks/squirrel_detection_yolo26_medium_v2.ipynb
 ```
 
 Select the project `.venv` kernel. Run preparation and GPU-probe cells first;
@@ -158,9 +173,9 @@ do not establish performance on a particular edge device.
 To regenerate clean notebooks or run bounded verification:
 
 ```bash
-uv run --all-extras python scripts/create_baseline_notebooks.py
-uv run --all-extras python -m unittest discover -s tests -p 'test_yolo_baselines.py' -v
-uv run --all-extras python scripts/smoke_yolo_baselines.py --check-resume
+uv run --all-extras python code/scripts/create_baseline_notebooks.py
+uv run --all-extras python -m unittest discover -s code/tests -p 'test_yolo_baselines.py' -v
+uv run --all-extras python code/scripts/smoke_yolo_baselines.py --check-resume
 ```
 
 The smoke workflow uses only 22 training and 11 validation/test images, two
@@ -231,4 +246,4 @@ Run a quick check:
 ls -la data/squirrel-v2-audited-coco/
 ```
 
-Once extracted, you can directly run [`squirrel_detection_rfdetr_medium_v2.ipynb`](squirrel_detection_rfdetr_medium_v2.ipynb), [`squirrel_detection_yolo26_medium_v2.ipynb`](squirrel_detection_yolo26_medium_v2.ipynb), or [`squirrel_detection_yolov5_medium_v2.ipynb`](squirrel_detection_yolov5_medium_v2.ipynb).
+Once extracted, you can directly run [`code/notebooks/squirrel_detection_rfdetr_medium_v2.ipynb`](code/notebooks/squirrel_detection_rfdetr_medium_v2.ipynb), [`code/notebooks/squirrel_detection_yolo26_medium_v2.ipynb`](code/notebooks/squirrel_detection_yolo26_medium_v2.ipynb), or [`code/notebooks/squirrel_detection_yolov5_medium_v2.ipynb`](code/notebooks/squirrel_detection_yolov5_medium_v2.ipynb).
