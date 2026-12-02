@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -46,7 +47,8 @@ def verify_run(run: Path, key: str, snapshot: dict, secondary: bool = False) -> 
         raise ValueError(f'Frozen threshold mismatch: {key}')
     for section in ('coco', 'operating'):
         for metric, value in expected[section].items():
-            if abs(actual[section][metric] - value) > 1e-9:
+            if (not math.isfinite(value) or not math.isfinite(actual[section][metric])
+                    or abs(actual[section][metric] - value) > 1e-9):
                 raise ValueError(f'Metric mismatch: {key}/{section}/{metric}')
     manifest = json.loads((run / 'dataset_manifest.json').read_text())
     for field in ('categories', 'annotation_hashes', 'split_counts', 'annotation_counts',
