@@ -1,10 +1,12 @@
 [project]
 name = "csci-635-ml-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Audited squirrel detection and species classification with RF-DETR and YOLO"
 readme = "README.md"
 authors = [
-    { name = "Sunil Shrestha", email = "35072109+Shrest4647@users.noreply.github.com" }
+    { name = "Sunil Shrestha", email = "35072109+Shrest4647@users.noreply.github.com" },
+    { name = "Md Abu Bakar Siddique" },
+    { name = "Lorenzo Tantalo" }
 ]
 requires-python = ">=3.13"
 dependencies = [
@@ -40,3 +42,6 @@ review = [
 [build-system]
 requires = ["uv_build>=0.12.13,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "code/src"
