@@ -28,6 +28,7 @@ Start with the [examiner guide](resources/docs/examiner_guide.md). The results a
 | Dataset access and identity | [Data guide](data/README.md) |
 | Environment and reproduction commands | [Reproduction guide](resources/docs/reproducibility.md) |
 | Instructor's requirements | [Project guideline](resources/guidelines/project_guidelines.pdf) and [presentation rubric](resources/guidelines/presentation_guidelines.png) |
+| Lorenzo's Implementation & Work | [Lorenzo's Implementation](lorenzo-implementation) |
 
 ## Required repository structure
 
