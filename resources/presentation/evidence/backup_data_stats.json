@@ -1,0 +1,123 @@
+{
+  "annotation_sha256": {
+    "train": "933aeccb8b9d7f2617c682fc364fdc1d23bb39cab4148ca821de9445599c0627",
+    "valid": "faba229768795d770c922f85fb18ec1ab107361079d8f2a095f0591a822eca2a",
+    "test": "d9926aaaa3b39fa452da5de4a0585bf221ef4dc6780088b805bb99d1f43dde85"
+  },
+  "image_count": 8554,
+  "box_count": 9109,
+  "class_image_counts": {
+    "train": {
+      "Sciurus lis": 409,
+      "generic_squirrel": 530,
+      "Sciurus griseus": 581,
+      "Tamiasciurus hudsonicus": 566,
+      "Callosciurus erythraeus": 501,
+      "Sciurus niger": 551,
+      "Sciurus aureogaster": 534,
+      "Sciurus vulgaris": 529,
+      "Tamiasciurus douglasii": 574,
+      "Sciurus carolinensis": 666,
+      "Sciurus granatensis": 547
+    },
+    "valid": {
+      "Sciurus lis": 87,
+      "Sciurus griseus": 124,
+      "generic_squirrel": 113,
+      "Tamiasciurus hudsonicus": 122,
+      "Sciurus carolinensis": 143,
+      "Sciurus aureogaster": 115,
+      "Sciurus niger": 118,
+      "Sciurus granatensis": 117,
+      "Tamiasciurus douglasii": 123,
+      "Callosciurus erythraeus": 107,
+      "Sciurus vulgaris": 113
+    },
+    "test": {
+      "generic_squirrel": 113,
+      "Sciurus griseus": 124,
+      "Sciurus aureogaster": 114,
+      "Sciurus carolinensis": 144,
+      "Sciurus niger": 118,
+      "Sciurus lis": 87,
+      "Sciurus granatensis": 117,
+      "Callosciurus erythraeus": 108,
+      "Tamiasciurus douglasii": 123,
+      "Sciurus vulgaris": 114,
+      "Tamiasciurus hudsonicus": 122
+    }
+  },
+  "categories": [
+    "Callosciurus erythraeus",
+    "Sciurus aureogaster",
+    "Sciurus carolinensis",
+    "Sciurus granatensis",
+    "Sciurus griseus",
+    "Sciurus lis",
+    "Sciurus niger",
+    "Sciurus vulgaris",
+    "Tamiasciurus douglasii",
+    "Tamiasciurus hudsonicus",
+    "generic_squirrel"
+  ],
+  "objects_per_image": {
+    "1": 8031,
+    "2": 493,
+    "3": 29,
+    "5": 1
+  },
+  "single_object_image_percent": 93.88590133270985,
+  "image_aspect_ratio_median": 1.3333333333333333,
+  "image_aspect_ratio": {
+    "edges": [
+      0,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5,
+      2,
+      3,
+      10
+    ],
+    "counts": [
+      66,
+      425,
+      1940,
+      730,
+      3229,
+      2135,
+      29,
+      0
+    ]
+  },
+  "box_area_fraction_median": 0.08991225209824667,
+  "box_area_fraction": {
+    "edges": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "counts": [
+      4799,
+      1923,
+      1098,
+      638,
+      340,
+      192,
+      81,
+      27,
+      11,
+      0
+    ]
+  },
+  "scope": "All audited train/validation/test exported annotation coordinates; not raw-image pixels"
+}

@@ -1,0 +1,23 @@
+{
+  "rfdetr": {
+    "completed_epochs": 50,
+    "epoch_column": "epoch",
+    "map_column": "val/ema_mAP_50_95",
+    "ap50_column": "val/ema_mAP_50",
+    "native_map_max_epoch": 35
+  },
+  "yolo26": {
+    "completed_epochs": 140,
+    "epoch_column": "epoch",
+    "map_column": "metrics/mAP50-95(B)",
+    "ap50_column": "metrics/mAP50(B)",
+    "native_map_max_epoch": 110
+  },
+  "yolov5": {
+    "completed_epochs": 177,
+    "epoch_column": "epoch",
+    "map_column": "metrics/mAP_0.5:0.95",
+    "ap50_column": "metrics/mAP_0.5",
+    "native_map_max_epoch": 147
+  }
+}

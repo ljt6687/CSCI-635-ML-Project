@@ -1,0 +1,54 @@
+{
+  "source_files": {
+    "yolo26_args": {
+      "path": "output_yolo26/runs/20260928T202126Z-e14d4f/native/args.yaml",
+      "sha256": "bb6e3b494fcbea8bd0b647c728d34c1e7ddeac44204b4d6dbc5c819f980da087"
+    },
+    "yolo26_train_log": {
+      "path": "output_yolo26/runs/20260928T202126Z-e14d4f/logs/train-939fe638.log",
+      "sha256": "841ec709582e8e49b9e2c2d0d53ee220a026dd4eea7de76e60dfa4cb4ccd2f5b"
+    },
+    "yolov5_hyp": {
+      "path": "output_yolov5/runs/20260929T154035Z-d7f2b6/native/hyp.yaml",
+      "sha256": "c1fb3a39e47771e5bbb54adde0b0f370303ceb8ddf908b9d103710fb1a804bfb"
+    },
+    "yolov5_options": {
+      "path": "output_yolov5/runs/20260929T154035Z-d7f2b6/native/opt.yaml",
+      "sha256": "2e8ce4b74ef325fc09cebd3481e2d5d427b5ff452d0c2c83e01782c493c0d939"
+    }
+  },
+  "rfdetr": {
+    "optimizer": "AdamW",
+    "optimizer_basis": "pinned RF-DETR 1.10.1 default; no optimizer override in notebook",
+    "lr_explicit": 0.0001,
+    "loader_batch": 8,
+    "gradient_accumulation": 2,
+    "sampling_max_weight_ratio": 1.5
+  },
+  "yolo26": {
+    "optimizer_requested": "auto",
+    "optimizer_resolved": "MuSGD",
+    "lr_resolved": 0.01,
+    "momentum_resolved": 0.9,
+    "loader_batch": 16,
+    "nominal_batch": 64,
+    "weight_decay_configured": 0.0005,
+    "warmup_epochs": 3,
+    "mosaic": 1.0,
+    "mixup": 0.0,
+    "fliplr": 0.5
+  },
+  "yolov5": {
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "momentum": 0.937,
+    "loader_batch": 16,
+    "nominal_batch": 64,
+    "weight_decay_configured": 0.0005,
+    "warmup_epochs": 3,
+    "mosaic": 1.0,
+    "mixup": 0.0,
+    "fliplr": 0.5
+  },
+  "configuration_note": "Native YOLO gradient accumulation targets nominal batch 64 after warmup. Loader batch 16 is not equivalent to RF-DETR effective batch 16. No hyperparameter search was performed."
+}
