@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-03",
+  "deck_sha256": "f5fe1f854a3c7f9655d1ce902a152f373d8754ca3b46708b2627116c74e886e7",
+  "main_slides": 19,
+  "hidden_backup_slides": 8,
+  "rendered_slides": 27,
+  "changed_main_slide_renders": [
+    6,
+    8
+  ],
+  "other_main_slide_render_pixels_identical": true,
+  "backup_render_max_channel_difference_after_reimport": 1,
+  "original_chart_and_worksheet_xml_preserved": true,
+  "workbook_style_change": "Added explicit Roboto default font; source worksheet unchanged",
+  "package_findings": 0,
+  "layout_findings": 0,
+  "layout_warnings": 0,
+  "font_policy_passed": true,
+  "native_chart_gate_passed": true,
+  "native_powerpoint_open_verified": false,
+  "training_performed": false,
+  "model_inference_performed": false
+}

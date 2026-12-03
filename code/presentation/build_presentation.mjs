@@ -5,6 +5,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {appendBackupSlides} from './backup_slides.mjs';
 const {Presentation,PresentationFile}=await import(process.env.ARTIFACT_TOOL_MODULE||'@oai/artifact-tool');
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const BUILD=process.env.SQUIRREL_PRESENTATION_BUILD||path.join(ROOT,'.presentation-build');
@@ -65,13 +66,13 @@ text(s,'The test set contains 1,380 labeled objects.',75,585,1110,45,25,GRAY);
 notes(s,'Source: resources/reports/final_held_out_test_report.md and audited COCO annotations. Source labels: inaturalist_bulk 8,302, inaturalist 149, harrybaines 87, meyer_trailcam 16. Counts are images unless labeled objects. The data is predominantly iNaturalist, not the published iNaturalist benchmark.');
 
 s=base('Methods','Data preprocessing and class imbalance');
-const steps=[['Propose boxes','Initial detector'],['Review labels','Correct / remove'],['Group and split','Keep related images together']];
+const steps=[['Propose boxes','Initial detector'],['Semi-manual review','Verify in PyLabel'],['Group and split','Keep related images together']];
 steps.forEach((a,i)=>{const x=78+i*395;shape(s,x,215,330,6,O);text(s,a[0],x,245,325,52,28,INK,true);text(s,a[1],x,308,330,77,24,GRAY);if(i<2)arrow(s,x+338,280,40);});
-text(s,'Removed duplicate images and corrected boxes before the final export.',78,390,1120,38,23,GRAY);
+text(s,'Most images and boxes received model-assisted manual review in PyLabel.',78,390,1120,38,23,GRAY);
 text(s,'Class imbalance',78,444,1120,45,29,O,true);
 text(s,'RF-DETR used moderate class-aware sampling.\nThe YOLO models used the natural training distribution.',78,488,1110,85,28);
 text(s,'Validation and test kept their natural distributions.',78,600,1110,32,23,GRAY);
-notes(s,'ML connection: label quality, data leakage, and imbalanced learning. The exporter removes exact duplicates and reviewed bad annotations, keeps observation and pHash risk groups within one split, and writes orientation-corrected RGB images. RF-DETR sampler uses inverse square-root class image frequency, capped at maximum weight ratio 1.5. No ablation isolates the sampler effect. Source: README, export code, and draft methods.');
+notes(s,'Most images received sufficient model-assisted manual review in PyLabel, including checks and corrections to their boxes; this does not mean every image received exhaustive review. ML connection: label quality, data leakage, and imbalanced learning. The exporter removes exact duplicates and reviewed bad annotations, keeps observation and pHash risk groups within one split, and writes orientation-corrected RGB images. RF-DETR sampler uses inverse square-root class image frequency, capped at maximum weight ratio 1.5. No ablation isolates the sampler effect. Source: README, export code, and draft methods.');
 
 s=base('Methods','Models and transfer learning','We fine-tuned COCO-pretrained weights for the 11 squirrel classes.');
 text(s,'RF-DETR Medium',75,220,1120,40,28,O,true);
@@ -82,10 +83,10 @@ const yo=[['Image',''],['Convolutional features','multi-scale'],['Detection head
 yo.forEach((a,i)=>{let x=75+i*395;shape(s,x,487,330,92,'#F4F4F4');text(s,a[0],x+15,499,300,40,25,INK,true);if(a[1])text(s,a[1],x+15,542,300,27,20,GRAY);if(i<2)arrow(s,x+340,522,40);});
 notes(s,'ML connection: transfer learning reuses pretrained visual features and fine-tunes weights using labeled squirrel images. Diagrams are simplified model-family summaries, not full layer specifications. RF-DETR uses a DINOv2 vision-transformer backbone and detection decoder: https://github.com/roboflow/rf-detr and https://arxiv.org/abs/2511.09554. YOLO26: https://docs.ultralytics.com/models/yolo26/. Original YOLOv5 source is pinned at 402e17ddf820996f51a191cbb798376e1144f069.');
 
-s=base('Experiments','Training setup','All models used seed 42 and an effective batch size of 16.');
+s=base('Experiments','Training setup','Seed 42 for all runs. RF-DETR: batch 8 × 2 accumulation. YOLO: loader batch 16.');
 table(s,[['Setting','RF-DETR','YOLO26','YOLOv5'],['Input size','576 px','640 px','640 px'],['Completed epochs','50','140','177'],['Epoch limit','50','200','200'],['Early-stop patience','Disabled','30','30'],['Training sampling','Class-aware','Natural','Natural']],75,219,1120,348,[340,260,260,260],24);
 text(s,'Hardware: NVIDIA GeForce RTX 5060 Ti.\nThe models also differed in optimizer and augmentation settings.',75,587,1120,63,23,GRAY);
-notes(s,'ML connection: mini-batch optimization, training budgets, and early stopping. RF-DETR trained for a fixed 50 epochs. Both YOLO models used native early stopping and patience 30. RF-DETR batch 8 with accumulation 2. This compares model-specific recipes. Source: saved training configs/histories and final report. Model checkpoints were selected by validation criteria.');
+notes(s,'ML connection: mini-batch optimization, training budgets, and early stopping. RF-DETR trained for a fixed 50 epochs. Both YOLO models used native early stopping and patience 30. RF-DETR batch 8 with accumulation 2. YOLO loader batch 16 with native accumulation targeting nominal batch 64 after warm-up. This compares model-specific recipes. Source: saved training configs/histories and final report. Model checkpoints were selected by validation criteria.');
 
 s=base('Experiments','Model selection','Checkpoints and confidence thresholds were selected using validation data.');
 await image(s,'validation_f1.png',60,209,800,405);
@@ -162,7 +163,9 @@ text(s,'Squirrel detection and species classification',78,497,1090,45,26,WHITE);
 text(s,'Sunil Shrestha · Md Abu Bakar Siddique · Lorenzo Tantalo',78,558,1090,40,22,'#D0D3D4');
 notes(s,'Questions. We can discuss data auditing, transfer learning, threshold selection, detection metrics, the remaining misses, and the planned classical baseline.');
 
-if(p.slides.items.length!==19)throw Error('Guideline outline requires 19 slides.');
+if(p.slides.items.length!==19)throw Error('Main talk requires 19 slides.');
+const deckSummary=await appendBackupSlides(p,{ROOT});
+if(p.slides.items.length!==27)throw Error('Expected 19 main + 8 backup slides.');
 await fs.mkdir(path.join(BUILD,'render'),{recursive:true});
 for(let i=0;i<p.slides.items.length;i++){
  const blob=await p.export({slide:p.slides.items[i],format:'png',scale:1});
@@ -170,4 +173,4 @@ for(let i=0;i<p.slides.items.length;i++){
 }
 await(await PresentationFile.exportPptx(p)).save(path.join(BUILD,'candidate.pptx'));
 await fs.writeFile(path.join(BUILD,'outline.ndjson'),(await p.inspect({kind:'slide,textbox,table,chart,notes',maxChars:200000})).ndjson);
-console.log('Built 19-slide course presentation.');
+console.log(JSON.stringify(deckSummary));

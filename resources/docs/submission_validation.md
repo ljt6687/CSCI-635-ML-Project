@@ -42,3 +42,13 @@ The paper draft is not bundled. The traditional-model requirement remains an ack
 During main-branch integration, the original checkout had the optional raw dataset available. The full suite there completed `Ran 103 tests` with `OK` and no skips, including the seven raw-data integration cases that are unavailable in a clean export. The read-only submission checker also passed on the merged main layout.
 
 The staged cleanup commits preserve the earlier contributor history. Main-branch integration is performed only after the submitted files and tests pass. The final merge and resulting branch state are visible in Git history rather than embedded as a self-referential commit hash in this document.
+
+## Backup-slide update: December 3, 2026
+
+The deck now contains 19 main slides and eight hidden Q&A slides. The appendix adds model architectures, recorded hyperparameters, native epoch curves, YOLO confusion matrices, a refined preparation workflow, distributions and split QA. Slide 6 clarifies that most images and boxes received sufficient model-assisted manual review in PyLabel. Slide 8 distinguishes YOLO loader batch 16 from native accumulation toward nominal batch 64.
+
+The distribution statistics were computed from the audited COCO annotations after matching all three annotation hashes. Epoch plots use tracked training histories, and confusion matrices use the frozen final test snapshot. No training, inference or threshold selection was rerun.
+
+The final file passed the bundled package, layout, Roboto font, native table/chart and embedded-workbook checks with zero findings and zero layout warnings. It was reimported and all 27 slides rendered with the presentation runtime. Slides 6 and 8 are the only changed main-slide renders; the remaining 17 match the original renders. The original performance chart and worksheet contents were preserved; an explicit Roboto default style was added to the existing embedded workbook. These checks do not establish native PowerPoint opening.
+
+The read-only submission checker and fixture suite passed again (`Ran 96 tests`, `OK (skipped=1)`). The optional raw-data integration class remains skipped in this worktree. See the [appendix evidence summary](../presentation/evidence/backup_validation.json) and [backup index](../presentation/README.md#backup-slide-index).

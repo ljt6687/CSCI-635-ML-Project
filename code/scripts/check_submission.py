@@ -163,12 +163,16 @@ def check(root: Path, dataset: Path | None = None) -> dict:
     with ZipFile(deck) as archive:
         require(archive.testzip() is None, 'Presentation ZIP integrity failure')
         slides = [name for name in archive.namelist() if re.fullmatch(r'ppt/slides/slide\d+.xml', name)]
-        require(len(slides) == 19, 'Final presentation should contain 19 slides')
+        require(len(slides) == 27, 'Final presentation should contain 19 main + 8 backup slides')
+        for index in range(1, 28):
+            slide = ElementTree.fromstring(archive.read(f'ppt/slides/slide{index}.xml'))
+            hidden = slide.get('show', '1') in ('0', 'false')
+            require(hidden == (index >= 20), f'Unexpected slide-show visibility: {index}')
         for name in archive.namelist():
             if name.endswith('.xml'):
                 ElementTree.fromstring(archive.read(name))
         require(b'Roboto' in archive.read('ppt/theme/theme1.xml'), 'Presentation font theme changed')
-    completed.append('presentation:19_slides;xml_integrity;roboto_theme')
+    completed.append('presentation:19_main+8_hidden_backup_slides;xml_integrity;roboto_theme')
 
     if (root / '.git').exists():
         tracked = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).decode().split('\0')

@@ -4,7 +4,7 @@ This is the starting point for assessing the final project. The repository follo
 
 ## Suggested reading order
 
-1. Open the [final presentation](../presentation/squirrel_final_presentation_rit.pptx) for the problem, methods, findings and limitations.
+1. Open the [final presentation](../presentation/squirrel_final_presentation_rit.pptx) for the problem, methods, findings and limitations. The main talk is slides 1–19; hidden backup slides 20–27 cover architectures, settings, epochs, additional matrices, dataset preparation/distributions and split QA. See the [backup index](../presentation/README.md#backup-slide-index).
 2. Read the [held-out report](../reports/final_held_out_test_report.md) for the complete three-model comparison, class-level results and error breakdown.
 3. Use the [experimental evidence index](../reports/experiments/README.md) to inspect original metrics, F1/PR curves, confusion matrices, training histories and benchmark protocols.
 4. Inspect the [code guide](../../code/README.md), final experiment notebooks and common metric implementation.

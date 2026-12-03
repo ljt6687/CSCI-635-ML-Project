@@ -2,7 +2,7 @@
 
 | Item | Location | Status |
 | --- | --- | --- |
-| Final project presentation | [RIT-themed slides](presentation/squirrel_final_presentation_rit.pptx) | Current 19-slide submission deck |
+| Final project presentation | [RIT-themed slides](presentation/squirrel_final_presentation_rit.pptx) | 19 main slides + 8 hidden Q&A slides |
 | Held-out evaluation report | [Three-model report](reports/final_held_out_test_report.md) | Completed experiment summary |
 | Full-precision result snapshot | [Metrics JSON](reports/final_held_out_test_metrics.json) | Archived verification output |
 | Experimental evidence | [Evidence index](reports/experiments/README.md) | Curated original metrics and plots |

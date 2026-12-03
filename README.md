@@ -20,7 +20,7 @@ Start with the [examiner guide](resources/docs/examiner_guide.md). The results a
 
 | What to inspect | Where to find it |
 | --- | --- |
-| Final presentation | [19-slide RIT-themed deck](resources/presentation/squirrel_final_presentation_rit.pptx) |
+| Final presentation | [RIT-themed deck: 19 main + 8 backup slides](resources/presentation/squirrel_final_presentation_rit.pptx) |
 | Final experimental report | [Held-out comparison](resources/reports/final_held_out_test_report.md) |
 | Original metrics, curves and training histories | [Experiment evidence index](resources/reports/experiments/README.md) |
 | Full-precision comparison data | [Verification snapshot](resources/reports/final_held_out_test_metrics.json) |
