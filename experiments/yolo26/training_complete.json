@@ -1,0 +1,7 @@
+{
+  "best_checkpoint": "native/weights/best.pt",
+  "sha256": "ea72f3f84f810db85d652d7b9a8942b0174c9caa0b9d4593b16cb81503f58f42",
+  "max_epochs": 200,
+  "epochs_completed": 140,
+  "checkpoint_selection": "validation mAP50-95"
+}

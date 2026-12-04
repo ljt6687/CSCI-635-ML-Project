@@ -1,0 +1,87 @@
+<!doctype html><meta charset="utf-8"><title>Squirrel Multiclass EDA</title><body style="max-width:1100px;margin:auto;font:16px system-ui"><h1>Squirrel Multiclass EDA</h1><ul><li><a href="test/report.html">test report</a></li><li><a href="valid/report.html">valid report</a></li></ul><pre style="white-space:pre-wrap">{
+  &quot;splits&quot;: {
+    &quot;test&quot;: {
+      &quot;images&quot;: 1284,
+      &quot;objects&quot;: 1380
+    },
+    &quot;train&quot;: {
+      &quot;images&quot;: 5988,
+      &quot;objects&quot;: 6379
+    },
+    &quot;valid&quot;: {
+      &quot;images&quot;: 1282,
+      &quot;objects&quot;: 1350
+    }
+  },
+  &quot;classes&quot;: {
+    &quot;Callosciurus erythraeus&quot;: {
+      &quot;train&quot;: 533,
+      &quot;valid&quot;: 111,
+      &quot;test&quot;: 121,
+      &quot;total&quot;: 765
+    },
+    &quot;Sciurus aureogaster&quot;: {
+      &quot;train&quot;: 570,
+      &quot;valid&quot;: 122,
+      &quot;test&quot;: 123,
+      &quot;total&quot;: 815
+    },
+    &quot;Sciurus carolinensis&quot;: {
+      &quot;train&quot;: 692,
+      &quot;valid&quot;: 151,
+      &quot;test&quot;: 157,
+      &quot;total&quot;: 1000
+    },
+    &quot;Sciurus granatensis&quot;: {
+      &quot;train&quot;: 566,
+      &quot;valid&quot;: 123,
+      &quot;test&quot;: 124,
+      &quot;total&quot;: 813
+    },
+    &quot;Sciurus griseus&quot;: {
+      &quot;train&quot;: 655,
+      &quot;valid&quot;: 133,
+      &quot;test&quot;: 132,
+      &quot;total&quot;: 920
+    },
+    &quot;Sciurus lis&quot;: {
+      &quot;train&quot;: 449,
+      &quot;valid&quot;: 96,
+      &quot;test&quot;: 94,
+      &quot;total&quot;: 639
+    },
+    &quot;Sciurus niger&quot;: {
+      &quot;train&quot;: 606,
+      &quot;valid&quot;: 124,
+      &quot;test&quot;: 126,
+      &quot;total&quot;: 856
+    },
+    &quot;Sciurus vulgaris&quot;: {
+      &quot;train&quot;: 564,
+      &quot;valid&quot;: 120,
+      &quot;test&quot;: 126,
+      &quot;total&quot;: 810
+    },
+    &quot;Tamiasciurus douglasii&quot;: {
+      &quot;train&quot;: 591,
+      &quot;valid&quot;: 127,
+      &quot;test&quot;: 131,
+      &quot;total&quot;: 849
+    },
+    &quot;Tamiasciurus hudsonicus&quot;: {
+      &quot;train&quot;: 589,
+      &quot;valid&quot;: 123,
+      &quot;test&quot;: 124,
+      &quot;total&quot;: 836
+    },
+    &quot;generic_squirrel&quot;: {
+      &quot;train&quot;: 564,
+      &quot;valid&quot;: 120,
+      &quot;test&quot;: 122,
+      &quot;total&quot;: 806
+    }
+  },
+  &quot;leakage_candidates&quot;: 0,
+  &quot;dataset&quot;: &quot;Squirrel Dataset v2 Multiclass (10 focal species plus unresolved/other squirrel)&quot;,
+  &quot;generic_label_scope&quot;: &quot;Unresolved or other squirrel; human-reviewed Sciurus lis to generic_squirrel overrides are preserved without automatic relabeling.&quot;
+}</pre><figure><figcaption>eda_distributions</figcaption><img src="eda_distributions.png" style="max-width:100%"></figure><figure><figcaption>multiclass_split_distribution</figcaption><img src="multiclass_split_distribution.png" style="max-width:100%"></figure><figure><figcaption>samples_test</figcaption><img src="samples_test.png" style="max-width:100%"></figure><figure><figcaption>samples_train</figcaption><img src="samples_train.png" style="max-width:100%"></figure><figure><figcaption>samples_valid</figcaption><img src="samples_valid.png" style="max-width:100%"></figure><figure><figcaption>training_losses</figcaption><img src="training_losses.png" style="max-width:100%"></figure><figure><figcaption>training_resources</figcaption><img src="training_resources.png" style="max-width:100%"></figure><figure><figcaption>training_validation_metrics</figcaption><img src="training_validation_metrics.png" style="max-width:100%"></figure></body>

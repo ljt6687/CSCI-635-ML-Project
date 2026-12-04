@@ -1,0 +1,54 @@
+{
+  "config": {
+    "model": "yolov5",
+    "epochs": 200,
+    "patience": 30,
+    "imgsz": 640,
+    "seed": 42,
+    "batch_candidates": [
+      16,
+      8,
+      4
+    ],
+    "workers": 4,
+    "amp": true,
+    "save_period": 10,
+    "optimizer": "SGD",
+    "prediction_floor": 0.0001,
+    "max_detections": 100,
+    "matching_iou": 0.5,
+    "nms_iou": 0.45,
+    "heads": [
+      "accuracy"
+    ],
+    "ultralytics_version": "8.4.164",
+    "yolov5_commit": "402e17ddf820996f51a191cbb798376e1144f069",
+    "benchmark_images": 200,
+    "benchmark_warmup": 20,
+    "cpu_threads": 1
+  },
+  "classes": [
+    "Callosciurus erythraeus",
+    "Sciurus aureogaster",
+    "Sciurus carolinensis",
+    "Sciurus granatensis",
+    "Sciurus griseus",
+    "Sciurus lis",
+    "Sciurus niger",
+    "Sciurus vulgaris",
+    "Tamiasciurus douglasii",
+    "Tamiasciurus hudsonicus",
+    "generic_squirrel"
+  ],
+  "dataset_fingerprint": "96af70a0474fdebe578301d8703c0da2bc0e9b718ebab86a580c7ec883bc5b0b",
+  "checkpoint_sha256": "bea84a654c15db4bd6a02eb978fed10724b9f3659d582c2d224c8a20a3eadb9c",
+  "decisions": {
+    "accuracy": {
+      "threshold": 0.61,
+      "selection": "maximum validation F1 at IoU 0.50; ties choose highest",
+      "checkpoint_sha256": "bea84a654c15db4bd6a02eb978fed10724b9f3659d582c2d224c8a20a3eadb9c",
+      "dataset_fingerprint": "96af70a0474fdebe578301d8703c0da2bc0e9b718ebab86a580c7ec883bc5b0b",
+      "inference_head": "accuracy"
+    }
+  }
+}

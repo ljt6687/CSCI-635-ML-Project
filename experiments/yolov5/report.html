@@ -1,0 +1,352 @@
+<!doctype html><meta charset="utf-8"><style>body{font:16px system-ui;max-width:1200px;margin:40px auto;padding:20px}img{max-width:100%}pre{white-space:pre-wrap;background:#f3f5f7;padding:20px}figure{margin:24px 0}</style><title>Final report: accuracy</title><h1>Final report: accuracy</h1><pre>{
+  &quot;valid&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;confidence_threshold&quot;: 0.61,
+    &quot;iou_threshold&quot;: 0.5,
+    &quot;operating&quot;: {
+      &quot;tp&quot;: 877,
+      &quot;fp&quot;: 217,
+      &quot;fn&quot;: 473,
+      &quot;precision&quot;: 0.8016453382084096,
+      &quot;recall&quot;: 0.6496296296296297,
+      &quot;f1&quot;: 0.7176759410801965,
+      &quot;mean_matched_iou&quot;: 0.8722894418653685
+    },
+    &quot;coco&quot;: {
+      &quot;mAP_50_95&quot;: 0.51691435906071,
+      &quot;AP50&quot;: 0.7138057258945237,
+      &quot;AP75&quot;: 0.5844000182300492,
+      &quot;AP_small&quot;: 0.0839943571453038,
+      &quot;AP_medium&quot;: 0.23821496638919476,
+      &quot;AP_large&quot;: 0.5589261666120128,
+      &quot;AR1&quot;: 0.5874374422986758,
+      &quot;AR10&quot;: 0.6439103931443825,
+      &quot;AR100&quot;: 0.6470710385322496,
+      &quot;AR_small&quot;: 0.22166666666666665,
+      &quot;AR_medium&quot;: 0.3847465034965035,
+      &quot;AR_large&quot;: 0.6792618171852398
+    },
+    &quot;per_class&quot;: [
+      {
+        &quot;class_name&quot;: &quot;Callosciurus erythraeus&quot;,
+        &quot;support&quot;: 111,
+        &quot;tp&quot;: 72,
+        &quot;fp&quot;: 24,
+        &quot;fn&quot;: 39,
+        &quot;precision&quot;: 0.75,
+        &quot;recall&quot;: 0.6486486486486487,
+        &quot;f1&quot;: 0.6956521739130435,
+        &quot;AP50&quot;: 0.7051836422837687,
+        &quot;mAP_50_95&quot;: 0.5678180658625808
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus aureogaster&quot;,
+        &quot;support&quot;: 122,
+        &quot;tp&quot;: 63,
+        &quot;fp&quot;: 19,
+        &quot;fn&quot;: 59,
+        &quot;precision&quot;: 0.7682926829268293,
+        &quot;recall&quot;: 0.5163934426229508,
+        &quot;f1&quot;: 0.6176470588235294,
+        &quot;AP50&quot;: 0.6196455927707346,
+        &quot;mAP_50_95&quot;: 0.44225095271825954
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus carolinensis&quot;,
+        &quot;support&quot;: 151,
+        &quot;tp&quot;: 93,
+        &quot;fp&quot;: 24,
+        &quot;fn&quot;: 58,
+        &quot;precision&quot;: 0.7948717948717948,
+        &quot;recall&quot;: 0.6158940397350994,
+        &quot;f1&quot;: 0.6940298507462687,
+        &quot;AP50&quot;: 0.704439885872178,
+        &quot;mAP_50_95&quot;: 0.4981556577289701
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus granatensis&quot;,
+        &quot;support&quot;: 123,
+        &quot;tp&quot;: 85,
+        &quot;fp&quot;: 16,
+        &quot;fn&quot;: 38,
+        &quot;precision&quot;: 0.8415841584158416,
+        &quot;recall&quot;: 0.6910569105691057,
+        &quot;f1&quot;: 0.7589285714285714,
+        &quot;AP50&quot;: 0.8073660416294659,
+        &quot;mAP_50_95&quot;: 0.6130958188059448
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus griseus&quot;,
+        &quot;support&quot;: 133,
+        &quot;tp&quot;: 87,
+        &quot;fp&quot;: 27,
+        &quot;fn&quot;: 46,
+        &quot;precision&quot;: 0.7631578947368421,
+        &quot;recall&quot;: 0.6541353383458647,
+        &quot;f1&quot;: 0.7044534412955465,
+        &quot;AP50&quot;: 0.7028869648392421,
+        &quot;mAP_50_95&quot;: 0.5059732144646606
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus lis&quot;,
+        &quot;support&quot;: 96,
+        &quot;tp&quot;: 61,
+        &quot;fp&quot;: 17,
+        &quot;fn&quot;: 35,
+        &quot;precision&quot;: 0.782051282051282,
+        &quot;recall&quot;: 0.6354166666666666,
+        &quot;f1&quot;: 0.7011494252873562,
+        &quot;AP50&quot;: 0.695905420400661,
+        &quot;mAP_50_95&quot;: 0.42887539457097223
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus niger&quot;,
+        &quot;support&quot;: 124,
+        &quot;tp&quot;: 95,
+        &quot;fp&quot;: 23,
+        &quot;fn&quot;: 29,
+        &quot;precision&quot;: 0.8050847457627118,
+        &quot;recall&quot;: 0.7661290322580645,
+        &quot;f1&quot;: 0.7851239669421487,
+        &quot;AP50&quot;: 0.7568341328182425,
+        &quot;mAP_50_95&quot;: 0.5608490168821259
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus vulgaris&quot;,
+        &quot;support&quot;: 120,
+        &quot;tp&quot;: 79,
+        &quot;fp&quot;: 20,
+        &quot;fn&quot;: 41,
+        &quot;precision&quot;: 0.797979797979798,
+        &quot;recall&quot;: 0.6583333333333333,
+        &quot;f1&quot;: 0.7214611872146119,
+        &quot;AP50&quot;: 0.6807286848749857,
+        &quot;mAP_50_95&quot;: 0.4953271418689568
+      },
+      {
+        &quot;class_name&quot;: &quot;Tamiasciurus douglasii&quot;,
+        &quot;support&quot;: 127,
+        &quot;tp&quot;: 91,
+        &quot;fp&quot;: 23,
+        &quot;fn&quot;: 36,
+        &quot;precision&quot;: 0.7982456140350878,
+        &quot;recall&quot;: 0.7165354330708661,
+        &quot;f1&quot;: 0.7551867219917011,
+        &quot;AP50&quot;: 0.7477227320433183,
+        &quot;mAP_50_95&quot;: 0.5825075515587825
+      },
+      {
+        &quot;class_name&quot;: &quot;Tamiasciurus hudsonicus&quot;,
+        &quot;support&quot;: 123,
+        &quot;tp&quot;: 91,
+        &quot;fp&quot;: 13,
+        &quot;fn&quot;: 32,
+        &quot;precision&quot;: 0.875,
+        &quot;recall&quot;: 0.7398373983739838,
+        &quot;f1&quot;: 0.801762114537445,
+        &quot;AP50&quot;: 0.8004521115857809,
+        &quot;mAP_50_95&quot;: 0.5777036156954398
+      },
+      {
+        &quot;class_name&quot;: &quot;generic_squirrel&quot;,
+        &quot;support&quot;: 120,
+        &quot;tp&quot;: 60,
+        &quot;fp&quot;: 11,
+        &quot;fn&quot;: 60,
+        &quot;precision&quot;: 0.8450704225352113,
+        &quot;recall&quot;: 0.5,
+        &quot;f1&quot;: 0.6282722513089005,
+        &quot;AP50&quot;: 0.6306977757213824,
+        &quot;mAP_50_95&quot;: 0.4135015195111167
+      }
+    ],
+    &quot;macro&quot;: {
+      &quot;precision&quot;: 0.8019398539377636,
+      &quot;recall&quot;: 0.6493072948749622,
+      &quot;f1&quot;: 0.7148787966808294
+    },
+    &quot;metadata&quot;: {
+      &quot;split&quot;: &quot;valid&quot;,
+      &quot;threshold&quot;: 0.61,
+      &quot;selection&quot;: &quot;maximum validation F1 at IoU 0.50; ties choose highest&quot;,
+      &quot;checkpoint_sha256&quot;: &quot;bea84a654c15db4bd6a02eb978fed10724b9f3659d582c2d224c8a20a3eadb9c&quot;,
+      &quot;dataset_fingerprint&quot;: &quot;96af70a0474fdebe578301d8703c0da2bc0e9b718ebab86a580c7ec883bc5b0b&quot;,
+      &quot;inference_head&quot;: &quot;accuracy&quot;
+    }
+  },
+  &quot;test&quot;: {
+    &quot;schema_version&quot;: 1,
+    &quot;confidence_threshold&quot;: 0.61,
+    &quot;iou_threshold&quot;: 0.5,
+    &quot;operating&quot;: {
+      &quot;tp&quot;: 868,
+      &quot;fp&quot;: 212,
+      &quot;fn&quot;: 512,
+      &quot;precision&quot;: 0.8037037037037037,
+      &quot;recall&quot;: 0.6289855072463768,
+      &quot;f1&quot;: 0.7056910569105692,
+      &quot;mean_matched_iou&quot;: 0.8752859804571436
+    },
+    &quot;coco&quot;: {
+      &quot;mAP_50_95&quot;: 0.503910127562138,
+      &quot;AP50&quot;: 0.688686487312546,
+      &quot;AP75&quot;: 0.5565156381340076,
+      &quot;AP_small&quot;: 0.026049033474776044,
+      &quot;AP_medium&quot;: 0.2262237689668717,
+      &quot;AP_large&quot;: 0.5386459386279485,
+      &quot;AR1&quot;: 0.5729188236046963,
+      &quot;AR10&quot;: 0.631259249728684,
+      &quot;AR100&quot;: 0.6328249562305838,
+      &quot;AR_small&quot;: 0.03809523809523809,
+      &quot;AR_medium&quot;: 0.38661557282073933,
+      &quot;AR_large&quot;: 0.6580864148406451
+    },
+    &quot;per_class&quot;: [
+      {
+        &quot;class_name&quot;: &quot;Callosciurus erythraeus&quot;,
+        &quot;support&quot;: 121,
+        &quot;tp&quot;: 61,
+        &quot;fp&quot;: 11,
+        &quot;fn&quot;: 60,
+        &quot;precision&quot;: 0.8472222222222222,
+        &quot;recall&quot;: 0.5041322314049587,
+        &quot;f1&quot;: 0.6321243523316061,
+        &quot;AP50&quot;: 0.5625419296319095,
+        &quot;mAP_50_95&quot;: 0.4244279657551375
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus aureogaster&quot;,
+        &quot;support&quot;: 123,
+        &quot;tp&quot;: 73,
+        &quot;fp&quot;: 20,
+        &quot;fn&quot;: 50,
+        &quot;precision&quot;: 0.7849462365591398,
+        &quot;recall&quot;: 0.5934959349593496,
+        &quot;f1&quot;: 0.6759259259259259,
+        &quot;AP50&quot;: 0.6348306803235705,
+        &quot;mAP_50_95&quot;: 0.4626204260310958
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus carolinensis&quot;,
+        &quot;support&quot;: 157,
+        &quot;tp&quot;: 93,
+        &quot;fp&quot;: 40,
+        &quot;fn&quot;: 64,
+        &quot;precision&quot;: 0.6992481203007519,
+        &quot;recall&quot;: 0.5923566878980892,
+        &quot;f1&quot;: 0.6413793103448275,
+        &quot;AP50&quot;: 0.6271584805006677,
+        &quot;mAP_50_95&quot;: 0.48006187605753825
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus granatensis&quot;,
+        &quot;support&quot;: 124,
+        &quot;tp&quot;: 88,
+        &quot;fp&quot;: 17,
+        &quot;fn&quot;: 36,
+        &quot;precision&quot;: 0.8380952380952381,
+        &quot;recall&quot;: 0.7096774193548387,
+        &quot;f1&quot;: 0.7685589519650656,
+        &quot;AP50&quot;: 0.7474792583240902,
+        &quot;mAP_50_95&quot;: 0.5586667145917018
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus griseus&quot;,
+        &quot;support&quot;: 132,
+        &quot;tp&quot;: 92,
+        &quot;fp&quot;: 19,
+        &quot;fn&quot;: 40,
+        &quot;precision&quot;: 0.8288288288288288,
+        &quot;recall&quot;: 0.696969696969697,
+        &quot;f1&quot;: 0.757201646090535,
+        &quot;AP50&quot;: 0.7504746315809622,
+        &quot;mAP_50_95&quot;: 0.5550678283582173
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus lis&quot;,
+        &quot;support&quot;: 94,
+        &quot;tp&quot;: 67,
+        &quot;fp&quot;: 10,
+        &quot;fn&quot;: 27,
+        &quot;precision&quot;: 0.8701298701298701,
+        &quot;recall&quot;: 0.7127659574468085,
+        &quot;f1&quot;: 0.783625730994152,
+        &quot;AP50&quot;: 0.7988446534414375,
+        &quot;mAP_50_95&quot;: 0.49952916486219384
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus niger&quot;,
+        &quot;support&quot;: 126,
+        &quot;tp&quot;: 79,
+        &quot;fp&quot;: 32,
+        &quot;fn&quot;: 47,
+        &quot;precision&quot;: 0.7117117117117117,
+        &quot;recall&quot;: 0.626984126984127,
+        &quot;f1&quot;: 0.6666666666666666,
+        &quot;AP50&quot;: 0.6463574747694325,
+        &quot;mAP_50_95&quot;: 0.48553987087696165
+      },
+      {
+        &quot;class_name&quot;: &quot;Sciurus vulgaris&quot;,
+        &quot;support&quot;: 126,
+        &quot;tp&quot;: 78,
+        &quot;fp&quot;: 25,
+        &quot;fn&quot;: 48,
+        &quot;precision&quot;: 0.7572815533980582,
+        &quot;recall&quot;: 0.6190476190476191,
+        &quot;f1&quot;: 0.6812227074235807,
+        &quot;AP50&quot;: 0.6696945432683841,
+        &quot;mAP_50_95&quot;: 0.503670902036025
+      },
+      {
+        &quot;class_name&quot;: &quot;Tamiasciurus douglasii&quot;,
+        &quot;support&quot;: 131,
+        &quot;tp&quot;: 100,
+        &quot;fp&quot;: 12,
+        &quot;fn&quot;: 31,
+        &quot;precision&quot;: 0.8928571428571429,
+        &quot;recall&quot;: 0.7633587786259542,
+        &quot;f1&quot;: 0.823045267489712,
+        &quot;AP50&quot;: 0.8175836986213697,
+        &quot;mAP_50_95&quot;: 0.6268507298950972
+      },
+      {
+        &quot;class_name&quot;: &quot;Tamiasciurus hudsonicus&quot;,
+        &quot;support&quot;: 124,
+        &quot;tp&quot;: 83,
+        &quot;fp&quot;: 12,
+        &quot;fn&quot;: 41,
+        &quot;precision&quot;: 0.8736842105263158,
+        &quot;recall&quot;: 0.6693548387096774,
+        &quot;f1&quot;: 0.7579908675799086,
+        &quot;AP50&quot;: 0.7723120492881963,
+        &quot;mAP_50_95&quot;: 0.5856690717603834
+      },
+      {
+        &quot;class_name&quot;: &quot;generic_squirrel&quot;,
+        &quot;support&quot;: 122,
+        &quot;tp&quot;: 54,
+        &quot;fp&quot;: 14,
+        &quot;fn&quot;: 68,
+        &quot;precision&quot;: 0.7941176470588235,
+        &quot;recall&quot;: 0.4426229508196721,
+        &quot;f1&quot;: 0.5684210526315789,
+        &quot;AP50&quot;: 0.5482739606879852,
+        &quot;mAP_50_95&quot;: 0.36090685295916664
+      }
+    ],
+    &quot;macro&quot;: {
+      &quot;precision&quot;: 0.8089202528807369,
+      &quot;recall&quot;: 0.6300696583837083,
+      &quot;f1&quot;: 0.7051056799494145
+    },
+    &quot;metadata&quot;: {
+      &quot;split&quot;: &quot;test&quot;,
+      &quot;threshold&quot;: 0.61,
+      &quot;selection&quot;: &quot;maximum validation F1 at IoU 0.50; ties choose highest&quot;,
+      &quot;checkpoint_sha256&quot;: &quot;bea84a654c15db4bd6a02eb978fed10724b9f3659d582c2d224c8a20a3eadb9c&quot;,
+      &quot;dataset_fingerprint&quot;: &quot;96af70a0474fdebe578301d8703c0da2bc0e9b718ebab86a580c7ec883bc5b0b&quot;,
+      &quot;inference_head&quot;: &quot;accuracy&quot;
+    }
+  }
+}</pre><ul><li><a href="dataset_class_counts.csv">dataset_class_counts.csv</a></li><li><a href="image_dimensions.csv">image_dimensions.csv</a></li><li><a href="model_summary.txt">model_summary.txt</a></li><li><a href="pretrained/model_summary.txt">pretrained/model_summary.txt</a></li><li><a href="test/coco_summary.txt">test/coco_summary.txt</a></li><li><a href="test/confidence_curves.csv">test/confidence_curves.csv</a></li><li><a href="test/confusion_counts.csv">test/confusion_counts.csv</a></li><li><a href="test/confusion_normalized.csv">test/confusion_normalized.csv</a></li><li><a href="test/error_images.csv">test/error_images.csv</a></li><li><a href="test/examples/gallery.html">test/examples/gallery.html</a></li><li><a href="test/metrics.json">test/metrics.json</a></li><li><a href="test/per_class_metrics.csv">test/per_class_metrics.csv</a></li><li><a href="test/predictions.coco.json">test/predictions.coco.json</a></li><li><a href="test/predictions.json">test/predictions.json</a></li><li><a href="test/report.html">test/report.html</a></li><li><a href="test_old/coco_summary.txt">test_old/coco_summary.txt</a></li><li><a href="test_old/confidence_curves.csv">test_old/confidence_curves.csv</a></li><li><a href="test_old/confusion_counts.csv">test_old/confusion_counts.csv</a></li><li><a href="test_old/confusion_normalized.csv">test_old/confusion_normalized.csv</a></li><li><a href="test_old/error_images.csv">test_old/error_images.csv</a></li><li><a href="test_old/examples/gallery.html">test_old/examples/gallery.html</a></li><li><a href="test_old/metrics.json">test_old/metrics.json</a></li><li><a href="test_old/per_class_metrics.csv">test_old/per_class_metrics.csv</a></li><li><a href="test_old/predictions.coco.json">test_old/predictions.coco.json</a></li><li><a href="test_old/predictions.json">test_old/predictions.json</a></li><li><a href="test_old/report.html">test_old/report.html</a></li><li><a href="training_history.csv">training_history.csv</a></li><li><a href="valid/coco_summary.txt">valid/coco_summary.txt</a></li><li><a href="valid/confidence_curves.csv">valid/confidence_curves.csv</a></li><li><a href="valid/confusion_counts.csv">valid/confusion_counts.csv</a></li><li><a href="valid/confusion_normalized.csv">valid/confusion_normalized.csv</a></li><li><a href="valid/error_images.csv">valid/error_images.csv</a></li><li><a href="valid/examples/gallery.html">valid/examples/gallery.html</a></li><li><a href="valid/metrics.json">valid/metrics.json</a></li><li><a href="valid/per_class_metrics.csv">valid/per_class_metrics.csv</a></li><li><a href="valid/predictions.coco.json">valid/predictions.coco.json</a></li><li><a href="valid/predictions.json">valid/predictions.json</a></li><li><a href="valid/report.html">valid/report.html</a></li><li><a href="validation_test_comparison.csv">validation_test_comparison.csv</a></li></ul><figure><img src="architecture.png"><figcaption>architecture</figcaption></figure><figure><img src="dataset_class_distribution.png"><figcaption>dataset_class_distribution</figcaption></figure><figure><img src="dataset_dimensions.png"><figcaption>dataset_dimensions</figcaption></figure><figure><img src="resources.png"><figcaption>resources</figcaption></figure><figure><img src="training_validation_losses.png"><figcaption>training_validation_losses</figcaption></figure><figure><img src="validation_metrics.png"><figcaption>validation_metrics</figcaption></figure>

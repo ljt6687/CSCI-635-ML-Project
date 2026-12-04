@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Test Multiclass Evaluation</title><body style="max-width:1100px;margin:auto;font:16px system-ui"><h1>Test Multiclass Evaluation</h1><ul></ul><pre style="white-space:pre-wrap">{
+  &quot;split&quot;: &quot;test&quot;,
+  &quot;confidence_threshold&quot;: 0.65,
+  &quot;iou_threshold&quot;: 0.5,
+  &quot;operating&quot;: {
+    &quot;tp&quot;: 974,
+    &quot;fp&quot;: 182,
+    &quot;fn&quot;: 406,
+    &quot;precision&quot;: 0.842560553633218,
+    &quot;recall&quot;: 0.7057971014492753,
+    &quot;f1&quot;: 0.7681388012618297,
+    &quot;mean_matched_iou&quot;: 0.9061557529290916
+  },
+  &quot;coco&quot;: {
+    &quot;mAP_50_95&quot;: 0.6610501895029621,
+    &quot;AP50&quot;: 0.8094831789247342,
+    &quot;AP75&quot;: 0.7343692826692201,
+    &quot;AP_small&quot;: 0.17052859245252086,
+    &quot;AP_medium&quot;: 0.3596115583966123,
+    &quot;AP_large&quot;: 0.6939054970488819,
+    &quot;AR1&quot;: 0.7233649003467191,
+    &quot;AR10&quot;: 0.8546438587556293,
+    &quot;AR100&quot;: 0.8663029616069434,
+    &quot;AR_small&quot;: 0.5190476190476191,
+    &quot;AR_medium&quot;: 0.6990361050493945,
+    &quot;AR_large&quot;: 0.8853024369053676
+  },
+  &quot;latency&quot;: {
+    &quot;mean_ms&quot;: 15.908703297910474,
+    &quot;p95_ms&quot;: 16.687453316990286
+  }
+}</pre><figure><figcaption>multiclass_confusion_matrix</figcaption><img src="multiclass_confusion_matrix.png" style="max-width:100%"></figure><figure><figcaption>precision_recall_f1_confidence</figcaption><img src="precision_recall_f1_confidence.png" style="max-width:100%"></figure></body>

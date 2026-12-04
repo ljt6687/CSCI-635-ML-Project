@@ -1,0 +1,34 @@
+split,class_name,images,annotations
+train,Callosciurus erythraeus,501,533
+train,Sciurus aureogaster,534,570
+train,Sciurus carolinensis,666,692
+train,Sciurus granatensis,547,566
+train,Sciurus griseus,581,655
+train,Sciurus lis,409,449
+train,Sciurus niger,551,606
+train,Sciurus vulgaris,529,564
+train,Tamiasciurus douglasii,574,591
+train,Tamiasciurus hudsonicus,566,589
+train,generic_squirrel,530,564
+valid,Callosciurus erythraeus,107,111
+valid,Sciurus aureogaster,115,122
+valid,Sciurus carolinensis,143,151
+valid,Sciurus granatensis,117,123
+valid,Sciurus griseus,124,133
+valid,Sciurus lis,87,96
+valid,Sciurus niger,118,124
+valid,Sciurus vulgaris,113,120
+valid,Tamiasciurus douglasii,123,127
+valid,Tamiasciurus hudsonicus,122,123
+valid,generic_squirrel,113,120
+test,Callosciurus erythraeus,108,121
+test,Sciurus aureogaster,114,123
+test,Sciurus carolinensis,144,157
+test,Sciurus granatensis,117,124
+test,Sciurus griseus,124,132
+test,Sciurus lis,87,94
+test,Sciurus niger,118,126
+test,Sciurus vulgaris,114,126
+test,Tamiasciurus douglasii,123,131
+test,Tamiasciurus hudsonicus,122,124
+test,generic_squirrel,113,122

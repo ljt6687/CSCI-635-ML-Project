@@ -1,0 +1,4 @@
+split,images,objects
+test,1284,1380
+train,5988,6379
+valid,1282,1350

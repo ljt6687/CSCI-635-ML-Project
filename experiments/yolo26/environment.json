@@ -1,0 +1,16 @@
+{
+  "python": "3.13.15",
+  "packages": {
+    "torch": "2.14.0",
+    "torchvision": "0.29.0",
+    "ultralytics": "8.4.164",
+    "rfdetr": "1.10.1",
+    "numpy": "2.3.5",
+    "pycocotools": "2.0.11"
+  },
+  "cuda": "13.0",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "total_vram_gib": 15.5645751953125,
+  "cpu": "Intel(R) Xeon(R) W-2145 CPU @ 3.70GHz",
+  "yolov5_commit": "402e17ddf820996f51a191cbb798376e1144f069"
+}
