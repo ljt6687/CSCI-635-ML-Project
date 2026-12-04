@@ -23,6 +23,7 @@ Start with the [examiner guide](resources/docs/examiner_guide.md). The results a
 | Final presentation | [RIT-themed deck: 19 main + 8 backup slides](resources/presentation/squirrel_final_presentation_rit.pptx) |
 | Final experimental report | [Held-out comparison](resources/reports/final_held_out_test_report.md) |
 | Original metrics, curves and training histories | [Experiment evidence index](resources/reports/experiments/README.md) |
+| Experiment outputs and best model weights | [Experiment outputs and downloads](#experiment-outputs-and-downloads) |
 | Full-precision comparison data | [Verification snapshot](resources/reports/final_held_out_test_metrics.json) |
 | Implementations and notebooks | [Code guide](code/README.md) |
 | Dataset access and identity | [Data guide](data/README.md) |
@@ -47,6 +48,7 @@ resources/                  Presentation, references, documentation and reports
   paper/                    Historical manuscript status
   references.md             Model, dataset and evaluation references
 data/                       Download instructions and small identity manifests
+experiments/                Per-model reports, evaluation outputs and weight download links
 README.md                   Project overview, team and entry points
 requirements.txt            Exported dependency versions, including optional extras
 pyproject.toml              Python package/dependency configuration
@@ -54,6 +56,16 @@ uv.lock                     Locked environment
 ```
 
 Large datasets, downloaded weights, credentials and generated run directories are ignored by Git. `data/` contains their setup instructions and identity metadata rather than multi-gigabyte binaries.
+
+## Experiment outputs and downloads
+
+The [`experiments/`](experiments/) folder contains saved training plots, validation and test metrics, predictions, and HTML reports for the three models. Each `weights/best.md` page is tracked in Git and contains a Google Drive download link for the model's best checkpoint, along with its usage disclaimer. Git tracks the Markdown pages, and Google Drive hosts the checkpoint files.
+
+| Model | Experiment report | Best model weights |
+| --- | --- | --- |
+| RF-DETR Medium | [Report](experiments/refdetr/report.html) | [Download page](experiments/refdetr/weights/best.md) |
+| YOLO26 Medium | [Report](experiments/yolo26/report.html) | [Download page](experiments/yolo26/weights/best.md) |
+| Original YOLOv5 Medium | [Report](experiments/yolov5/report.html) | [Download page](experiments/yolov5/weights/best.md) |
 
 ## Quick verification without a dataset
 

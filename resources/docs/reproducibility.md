@@ -53,7 +53,7 @@ Model checkpoints and confidence thresholds are chosen on validation data before
 
 The tracked reports agree with the comparison snapshot within 1e-9. That saved-data consistency check does not recompute scores from raw predictions. The report records an earlier full recomputation and its tolerance.
 
-Repeating that full recomputation needs the original dataset, per-image predictions, checkpoints and run manifests listed in [the artifact registry](../../data/artifacts.json). The repository deliberately excludes those large artifacts; their final checkpoint download URLs have not been published here. Obtain them from the project owner. Verify checkpoint and data hashes before reuse. The curated report files can then be regenerated with:
+Repeating that full recomputation needs the original dataset, per-image predictions, checkpoints and run manifests. Use the [artifact registry](../../data/artifacts.json) to download the dataset and checkpoints and verify their SHA-256 hashes. Use the saved [experiment outputs](../../README.md#experiment-outputs-and-downloads) for the published predictions and request any remaining original run files from the project owner. The curated report files can then be regenerated with:
 
 ```sh
 python3 code/scripts/curate_experiment_reports.py --artifact-root /path/to/original/project

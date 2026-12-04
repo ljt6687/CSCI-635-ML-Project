@@ -18,22 +18,22 @@
       "run": "output/runs/20260926T153802Z-v2-f35e9e",
       "checkpoint_sha256": "50502f65c6316dd67e996b6fce3b821dd4056e8208ba1cc4eca8faecb2488c95",
       "frozen_confidence_threshold": 0.65,
-      "checkpoint_download_url": null,
-      "availability": "External original experiment artifact; not included in Git"
+      "checkpoint_download_url": "https://drive.google.com/file/d/1sFdoU7iIRhP0JiG8GOFk0ZW_HNgctYqw/view?usp=sharing",
+      "availability": "Checkpoint hosted on Google Drive"
     },
     "yolo26": {
       "run": "output_yolo26/runs/20260928T202126Z-e14d4f",
       "checkpoint_sha256": "ea72f3f84f810db85d652d7b9a8942b0174c9caa0b9d4593b16cb81503f58f42",
       "frozen_confidence_threshold": 0.62,
-      "checkpoint_download_url": null,
-      "availability": "External original experiment artifact; not included in Git"
+      "checkpoint_download_url": "https://drive.google.com/file/d/14sllgPgOiSuzKJ7CWUbB5bDlaY--sFIb/view?usp=sharing",
+      "availability": "Checkpoint hosted on Google Drive"
     },
     "yolov5": {
       "run": "output_yolov5/runs/20260929T154035Z-d7f2b6",
       "checkpoint_sha256": "bea84a654c15db4bd6a02eb978fed10724b9f3659d582c2d224c8a20a3eadb9c",
       "frozen_confidence_threshold": 0.61,
-      "checkpoint_download_url": null,
-      "availability": "External original experiment artifact; not included in Git"
+      "checkpoint_download_url": "https://drive.google.com/file/d/1uTz4PSQBCd6280Tgk_JxtisLdTDmeFrb/view?usp=sharing",
+      "availability": "Checkpoint hosted on Google Drive"
     }
   }
 }

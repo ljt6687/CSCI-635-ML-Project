@@ -52,7 +52,7 @@ The ten named species and the `generic_squirrel` class appear in the tracked man
 
 The experiment notebooks obtain their pretrained model assets through the native RF-DETR/YOLO workflows. Original YOLOv5 uses a pinned upstream revision, recorded in the code and result reports.
 
-The final experiment checkpoints are not hosted in Git and no public checkpoint download URL is recorded. [artifacts.json](artifacts.json) provides each checkpoint hash, original run identity and frozen confidence threshold. To recompute the exact saved results, request the original checkpoints, predictions and run manifests from the project owner, verify the hashes, and follow the reproduction guide. Retraining the supplied notebooks is also possible, but it is a new run rather than a guarantee of identical scores.
+The final experiment checkpoints are hosted on Google Drive. The [artifact registry](artifacts.json) lists each checkpoint's download URL, SHA-256 hash, original run and frozen confidence threshold. The [experiment download pages](../README.md#experiment-outputs-and-downloads) include the usage disclaimer. To recompute the exact saved results, verify the downloaded checkpoint hashes and follow the [reproduction guide](../resources/docs/reproducibility.md#exact-archived-score-recomputation).
 
 ## Rebuilding from raw sources
 
